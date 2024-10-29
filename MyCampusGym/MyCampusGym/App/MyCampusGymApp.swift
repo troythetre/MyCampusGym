@@ -26,8 +26,9 @@ struct MyCampusGymApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
     var body: some Scene {
         WindowGroup {
-            LogInView()
-                .environmentObject(viewModel)
+//            LogInView()
+//                .environmentObject(viewModel)
+            ContentView()
         }
     }
 }
