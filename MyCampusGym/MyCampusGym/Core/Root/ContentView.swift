@@ -23,6 +23,7 @@ struct ContentView: View {
                 
                 SideMenuView(isShowing: $showMenu)
             }
+            .toolbar(showMenu ? .hidden: .visible, for: .navigationBar)
             .navigationTitle("Home")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
