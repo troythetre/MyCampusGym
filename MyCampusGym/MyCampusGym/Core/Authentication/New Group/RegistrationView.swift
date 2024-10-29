@@ -18,16 +18,17 @@ struct RegistrationView: View {
     var body: some View {
         VStack {
             //image
-            Image("burns_logo")
+            Image("MyCampusGym")
                 .resizable()
                 .scaledToFill()
+                .cornerRadius(15)
                 .frame(width: 100, height: 120)
                 .padding(.vertical, 32)
             
             VStack(spacing: 24) {
                 InputView(text: $email,
                           title: "Email Address",
-                          placeholder: "name@lion.lmu.edu")
+                          placeholder: "name@domain.edu")
                 .autocapitalization(.none)
                 
                 InputView(text: $fullname,
@@ -56,7 +57,7 @@ struct RegistrationView: View {
                 }
             } label: {
                 HStack {
-                    Text("Sign UP")
+                    Text("Sign Up")
                         .fontWeight(.semibold)
                     Image(systemName: "arrow.right")
                 }

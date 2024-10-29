@@ -16,9 +16,10 @@ struct LogInView: View {
         NavigationStack {
             VStack {
                 //image
-                Image("burns_logo")
+                Image("MyCampusGym")
                     .resizable()
                     .scaledToFill()
+                    .cornerRadius(15)
                     .frame(width: 100, height: 120)
                     .padding(.vertical, 32)
                 
@@ -26,7 +27,7 @@ struct LogInView: View {
                 VStack(spacing: 24) {
                     InputView(text: $email,
                               title: "Email Address",
-                              placeholder: "name@lion.lmu.edu")
+                              placeholder: "name@domain.edu")
                     .autocapitalization(.none)
                     
                     InputView(text: $password,
@@ -41,7 +42,7 @@ struct LogInView: View {
                 
                 Button {
                     Task {
-                        try await viewModel.signIn(withEmail: email, password: password)
+                        try await viewModel.signIn(withemail: email, password: password)
                     }
                     
                 } label: {

@@ -17,7 +17,7 @@ class AuthViewModel: ObservableObject {
         
     }
     
-    func signIn(withEmail email: String, password: String) async throws {
+    func signIn(withemail email: String, password: String) async throws {
         print("Sign in..")
     }
     
