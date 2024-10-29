@@ -2,12 +2,15 @@
 //  ContentView.swift
 //  MyCampusGym
 //
-//  Created by Brandon Holmes on 9/30/24.
+//  Created by Troy Wu on 2024/10/21.
 //
 
 import SwiftUI
 
 struct ContentView: View {
+    
+    @EnvironmentObject var viewModel: AuthViewModel
+    
     var body: some View {
         VStack {
             Image(systemName: "globe")
