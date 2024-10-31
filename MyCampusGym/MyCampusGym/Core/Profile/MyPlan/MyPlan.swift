@@ -19,11 +19,9 @@ struct MyPlan: View {
         VStack {
             Text("My Plan").font(.largeTitle).bold()
             InputView(text: $goalWeight, title: "Goal Weight", placeholder: "100")
-            InputView(text: $dailyFrequency, title: "Goal Workouts per Day", placeholder: "1")
+            InputView(text: $dailyFrequency, title: "Goal Frequency (per Day)", placeholder: "1")
             Picker("Frequency", selection: $weeklyFrequency) {
-                Text("1 time per week")
-                    .tag("1 time per week")
-                ForEach(2...7, id: \.self) {i in
+                ForEach(1...7, id: \.self) {i in
                     Text(String(i) + " times per week")
                         .tag(String(i) + " times per week")
                 }
