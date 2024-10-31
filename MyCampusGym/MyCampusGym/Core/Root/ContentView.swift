@@ -11,14 +11,25 @@ struct ContentView: View {
     
     @EnvironmentObject var viewModel: AuthViewModel
     @State private var showMenu = false
+    @State private var tabSelection = 1
+    
     var body: some View {
         NavigationStack {
             ZStack {
-                VStack {
-                    Image(systemName: "globe")
-                        .imageScale(.large)
-                        .foregroundStyle(.tint)
-                    Text("Hello, world!")
+                TabView(selection: $tabSelection) {
+                    MyFitnessView()
+                        .tag(1)
+                    MyClassesView()
+                        .tag(2)
+                    Text("Tab Content 3")
+                        .tag(3)
+                    ProfileView()
+                        .tag(4)
+                    SettingsView()
+                        .tag(5)
+                }
+                .overlay(alignment: .bottom) {
+                    CustomTabView(tabSelection: $tabSelection)
                 }
                 
                 SideMenuView(isShowing: $showMenu)
