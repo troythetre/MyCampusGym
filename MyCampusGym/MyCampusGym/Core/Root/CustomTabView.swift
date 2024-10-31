@@ -63,6 +63,6 @@ struct CustomTabView: View {
 
 #Preview {
     CustomTabView(tabSelection: .constant(1))
-        .previewLayout(.sizeThatFits)
+        //.previewLayout(.sizeThatFits)
         .padding(.vertical)
 }

@@ -19,10 +19,10 @@ struct SideMenuHeaderView: View {
                 .padding(.vertical)
             
             VStack(alignment: .leading, spacing: 6) {
-                Text("LMU Student")
+                Text("Student")
                     .font(.subheadline)
                 
-                Text("test_stu@lion.lmu.edu")
+                Text("student@domain.edu")
                     .font(.footnote)
                     .tint(.gray)
                 

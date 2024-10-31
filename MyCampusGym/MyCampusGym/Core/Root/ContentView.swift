@@ -17,7 +17,7 @@ struct ContentView: View {
         NavigationStack {
             ZStack {
                 TabView(selection: $tabSelection) {
-                    MyFitnessView()
+                    MyFitness()
                         .tag(1)
                     MyClassesView()
                         .tag(2)
