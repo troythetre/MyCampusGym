@@ -42,7 +42,6 @@ struct AddExerciseView: View {
 
 struct AddExerciseView_Previews: PreviewProvider {
     static var previews: some View {
-        // Create a sample workout for preview
         let sampleWorkout = Workout(
             startTime: Date(),
             endTime: Date(),
@@ -53,7 +52,6 @@ struct AddExerciseView_Previews: PreviewProvider {
             snacks: ""
         )
         
-        // Create a binding for the sample workout
         return NavigationView {
             AddExerciseView(workout: .constant(sampleWorkout))
         }

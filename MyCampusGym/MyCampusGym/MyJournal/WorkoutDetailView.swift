@@ -38,7 +38,6 @@ struct WorkoutDetailView: View {
 }
 
 
-// Preview for WorkoutDetailView
 struct WorkoutDetailView_Previews: PreviewProvider {
     static var previews: some View {
         let sampleWorkout = Workout(

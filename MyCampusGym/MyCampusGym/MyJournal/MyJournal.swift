@@ -49,7 +49,6 @@ struct MyJournalView_Previews: PreviewProvider {
     static var previews: some View {
         let sampleJournal = Journal()
         
-        // Populate the journal with sample workouts for preview
         sampleJournal.workouts = [
             Workout(
                 startTime: Date(),
@@ -64,7 +63,7 @@ struct MyJournalView_Previews: PreviewProvider {
                 snacks: "Protein bar"
             ),
             Workout(
-                startTime: Date().addingTimeInterval(-86400), // Yesterday
+                startTime: Date().addingTimeInterval(-86400),
                 endTime: Date().addingTimeInterval(-86000),
                 exercises: [
                     Exercise(name: "Pull-ups", sets: 4, reps: 10, weight: "0"),
@@ -78,6 +77,6 @@ struct MyJournalView_Previews: PreviewProvider {
         ]
         
         return MyJournalView()
-            .environmentObject(sampleJournal) // Pass the sample journal to the view
+            .environmentObject(sampleJournal)
     }
 }

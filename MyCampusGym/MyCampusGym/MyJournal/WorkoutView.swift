@@ -44,7 +44,6 @@ struct WorkoutView: View {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Save") {
                     journal.addWorkout(workout)
-                    // Optionally, you can clear the workout after saving
                     workout = Workout(startTime: Date(), endTime: Date(), exercises: [], breakfast: "", lunch: "", dinner: "", snacks: "")
                 }
             }
