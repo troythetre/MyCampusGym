@@ -18,9 +18,9 @@ struct ContentView: View {
                 TabView(selection: $tabSelection) {
                     MyFitness()
                         .tag(1)
-                    MyClassesView()
+                    MyPlan()
                         .tag(2)
-                    Text("Tab Content 3")
+                    MyHealthView()
                         .tag(3)
                     ProfileView()
                         .tag(4)
