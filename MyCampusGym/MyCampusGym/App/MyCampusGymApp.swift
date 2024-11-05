@@ -6,8 +6,9 @@
 //
 
 import SwiftUI
-import Firebase
 import FirebaseCore
+import FirebaseFirestore
+import FirebaseAuth
 
 
 class AppDelegate: NSObject, UIApplicationDelegate {
@@ -23,12 +24,25 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 @main
 struct MyCampusGymApp: App {
     @StateObject var viewModel = AuthViewModel()
+    
+    // register app delegate for Firebase setup
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    
+    func listen() {
+        viewModel.listenAuthenticationState()
+    }
+    
     var body: some Scene {
         WindowGroup {
-//            LogInView()
-//                .environmentObject(viewModel)
-            ContentView()
+            ZStack {
+                Group {
+                    if viewModel.currentSessionUser != nil {
+                        ContentView().environmentObject(viewModel)
+                    } else {
+                        LogInView().environmentObject(viewModel)
+                    }
+                }
+            }.onAppear(perform: listen)
         }
     }
 }

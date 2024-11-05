@@ -8,8 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    
-    @EnvironmentObject var viewModel: AuthViewModel
+
     @State private var showMenu = false
     @State private var tabSelection = 1
     

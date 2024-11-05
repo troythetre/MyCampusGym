@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct ProfileView: View {
+    
+    @EnvironmentObject var viewModel:AuthViewModel
+    
     var body: some View {
         List {
             Section {
@@ -21,7 +24,7 @@ struct ProfileView: View {
                         .clipShape(Circle())
                     
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(User.MOCK_USER.fullname)
+                        Text(User.MOCK_USER.displayName)
                             .font(.subheadline)
                             .fontWeight(.semibold)
                             .padding(.top, 4)
@@ -51,6 +54,8 @@ struct ProfileView: View {
             Section("Account") {
                 Button {
                     print("Sign out..")
+                    viewModel.signOut()
+                    print("Signed Out")
                 } label: {
                     SettingsRowView(imageName: "arrow.left.circle.fill",
                                     title: "Sign Out",
