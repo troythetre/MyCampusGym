@@ -34,7 +34,6 @@ struct RegistrationView: View {
                 InputView(text: $fullname,
                           title: "Full Name",
                           placeholder: "Enter your name")
-                .autocapitalization(.none)
                 
                 InputView(text: $password,
                           title: "Password",

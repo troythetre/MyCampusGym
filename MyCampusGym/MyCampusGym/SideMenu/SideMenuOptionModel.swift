@@ -10,7 +10,6 @@ import Foundation
 enum SideMenuOptionModel: Int, CaseIterable {
     case dashboard
     case performance
-    case profile
     case search
     case notification
     
@@ -20,8 +19,6 @@ enum SideMenuOptionModel: Int, CaseIterable {
             return "Dashboard"
         case .performance:
             return "Performance"
-        case .profile:
-            return "Profile"
         case .search:
             return "Search"
         case .notification:
@@ -35,8 +32,6 @@ enum SideMenuOptionModel: Int, CaseIterable {
             return "filemenu.and.cursorarrow"
         case .performance:
             return "chart.bar"
-        case .profile:
-            return "person"
         case .search:
             return "magnifyingglass"
         case .notification:

@@ -11,31 +11,52 @@ struct ContentView: View {
 
     @State private var showMenu = false
     @State private var tabSelection = 1
+    @EnvironmentObject var viewModel: AuthViewModel
     
     var body: some View {
         NavigationStack {
             ZStack {
-                TabView(selection: $tabSelection) {
-                    MyFitness()
-                        .tag(1)
-                    MyPlan()
-                        .tag(2)
-                    MyHealthView()
-                        .tag(3)
-                    ProfileView()
-                        .tag(4)
-                    SettingsView()
-                        .tag(5)
-                }
-                .overlay(alignment: .bottom) {
-                    CustomTabView(tabSelection: $tabSelection)
+                
+                Divider().foregroundColor(.gray)
+                
+                TabView() {
+                    MyFitness().tabItem {
+                        VStack {
+                            Image(systemName: "dumbbell")
+                            Text("My Fitness")
+                        }
+                    }
+                    MyPlan().tabItem {
+                        VStack {
+                            Image(systemName: "figure.strengthtraining.traditional")
+                            Text("My Plan")
+                        }
+                    }
+                    MyHealthView().tabItem {
+                        VStack {
+                            Image(systemName: "heart.fill")
+                            Text("My Health")
+                        }
+                    }
+                    MyMentor().tabItem {
+                        Image(systemName: "person.2.fill")
+                        VStack {
+                            Text("My Mentor")
+                        }
+                    }
+                    SettingsView().tabItem {
+                        VStack {
+                            Image(systemName: "book.fill")
+                            Text("MyFeed")
+                        }
+                    }
                 }
                 
-                SideMenuView(isShowing: $showMenu)
+                SideMenuView(isShowing: $showMenu).environmentObject(viewModel)
             }
-            .toolbar(showMenu ? .hidden: .visible, for: .navigationBar)
-            .navigationTitle("Home")
-            .navigationBarTitleDisplayMode(.inline)
+            //.toolbar(showMenu ? .hidden: .visible, for: .navigationBar)
+            //.navigationTitle("Home")
+            //.navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(action: {
@@ -45,11 +66,10 @@ struct ContentView: View {
                     })
                 }
             }
-            .padding()
         }
     }
 }
 
 #Preview {
-    ContentView()
+    ContentView().environmentObject(AuthViewModel())
 }

@@ -11,6 +11,8 @@ struct LogInView: View {
     @State private var email = ""
     @State private var password = ""
     @EnvironmentObject var viewModel: AuthViewModel
+    @State var showAlert = false
+    @State var alertMessage = ""
     
     var body: some View {
         NavigationStack {
@@ -42,7 +44,7 @@ struct LogInView: View {
                 
                 Button {
                     Task {
-                        try await viewModel.signIn(withemail: email, password: password)
+                        try await viewModel.signIn(withemail: email, password: password, alertMessage: $alertMessage, showAlert: $showAlert)
                     }
                     
                 } label: {
@@ -57,6 +59,13 @@ struct LogInView: View {
                 .background(Color(.systemBlue))
                 .cornerRadius(10)
                 .padding(.top, 24)
+                .alert(isPresented: $showAlert) {
+                    Alert(
+                      title: Text("Error"),
+                      message: Text(alertMessage),
+                      dismissButton: .default(Text("OK"))
+                    )
+              }
                 
                 Spacer()
                 

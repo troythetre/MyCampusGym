@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct SideMenuHeaderView: View {
+    
+    @EnvironmentObject var viewModel: AuthViewModel
+    
     var body: some View {
         HStack {
             Image(systemName: "person.circle.fill")
@@ -19,10 +22,10 @@ struct SideMenuHeaderView: View {
                 .padding(.vertical)
             
             VStack(alignment: .leading, spacing: 6) {
-                Text("Student")
+                Text(viewModel.currentSessionUser?.displayName ?? "Student Name")
                     .font(.subheadline)
                 
-                Text("student@domain.edu")
+                Text(viewModel.currentSessionUser?.email ?? "name@domain.edu")
                     .font(.footnote)
                     .tint(.gray)
                 
@@ -32,5 +35,5 @@ struct SideMenuHeaderView: View {
 }
 
 #Preview {
-    SideMenuHeaderView()
+    SideMenuHeaderView().environmentObject(AuthViewModel())
 }

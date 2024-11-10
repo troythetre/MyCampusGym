@@ -15,9 +15,7 @@ class AuthViewModel: ObservableObject {
     
     var handle: AuthStateDidChangeListenerHandle?
     @Published var isLoggedIn = false
-    //@Published var userSession: UserModel?
     var willChange = PassthroughSubject<AuthViewModel, Never>()
-    //@Published var userSession: FirebaseAuth.User? { didSet { self.willChange.send(self) }}
     @Published var currentSessionUser: User?
     
     func listenAuthenticationState() {
@@ -41,25 +39,44 @@ class AuthViewModel: ObservableObject {
         
     }
     
-    func signIn(withemail email: String, password: String) async throws {
-        print("SignIn 21")
-        Auth.auth().signIn(withEmail: email, password: password) { [weak self] authResult, error in
+    func signIn(withemail email: String, password: String, alertMessage: Binding<String>, showAlert: Binding<Bool>) async throws {
+        //print("SignIn 21") //For debugging only
+        Auth.auth().signIn(withEmail: email.trimmingCharacters(in: .whitespaces), password: password) { [weak self] authResult, firebaseError in
             guard self != nil else { return }
+            
+            if let error = firebaseError as NSError? {
+                alertMessage.wrappedValue = (error.userInfo[AuthErrorUserInfoNameKey] as? String)!
+                showAlert.wrappedValue = true
+                return
+            }
         }
-        print("SignIn 25")
-        print(Auth.auth().currentUser ?? "No User")
+        //print("SignIn 25") //For debugging only
+        //print(Auth.auth().currentUser ?? "No User") //For debugging only
     }
     
     func createUser(withEmail email: String, password: String, fullName: String) async throws {
-        print("Create User 27")
-        Auth.auth().createUser(withEmail: email, password: password) { authResult, error in
+        //print("Create User 27") //For debugging only
+        Auth.auth().createUser(withEmail: email.trimmingCharacters(in: .whitespaces), password: password) { authResult, error in
             self.currentSessionUser = User(
                 id: (authResult?.user.uid)!,
                 displayName: authResult?.user.displayName ?? "",
                 email: authResult?.user.email ?? ""
                 )
+            
+            guard let user = authResult?.user else {
+                return
+            }
+            
+            let changeRequest = user.createProfileChangeRequest()
+                changeRequest.displayName = fullName
+                changeRequest.commitChanges { error in
+                    
+                }
+            self.currentSessionUser?.displayName = fullName
         }
-        print("Create user 31")
+        
+        
+        //print("Create user 31") //For debugging only
     }
     
     func signOut() {
@@ -70,6 +87,15 @@ class AuthViewModel: ObservableObject {
           print("Error signing out: %@", signOutError)
         }
 
+    }
+    
+    func updateName() {
+        let changeRequest = Auth.auth().currentUser?.createProfileChangeRequest()
+        changeRequest?.displayName = "Brandon Holmes"
+        changeRequest?.commitChanges { error in
+                
+            }
+        self.currentSessionUser?.displayName = "Brandon Holmes"
     }
     
     func deleteAccount() {

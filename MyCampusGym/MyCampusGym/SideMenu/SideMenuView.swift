@@ -10,6 +10,7 @@ import SwiftUI
 struct SideMenuView: View {
     @Binding var isShowing: Bool
     @State private var selectedOption: SideMenuOptionModel?
+    @EnvironmentObject var viewModel: AuthViewModel
     
     var body: some View {
         ZStack {
@@ -20,17 +21,36 @@ struct SideMenuView: View {
                     .onTapGesture {isShowing.toggle()}
                 
                 HStack {
-                    VStack(alignment: .leading, spacing: 32) {
+                    VStack(alignment: .leading) {
                         SideMenuHeaderView()
                         
-                        VStack {
-                            ForEach(SideMenuOptionModel.allCases) { option in
-                                Button(action: {
-                                    selectedOption = option
-                                }, label: {
-                                    SideMenuRowView(option: option, selectedOption: $selectedOption)
-                                })
+                        NavigationLink {
+                            ProfileView()
+                                .environmentObject(viewModel)
+                                .navigationBarBackButtonHidden(true)
+                        } label: {
+                            HStack {
+                                Image(systemName: "person")
+                                    .imageScale(.small)
+                                
+                                Text("Profile")
+                                    .font(.subheadline)
+                                
+                                Spacer()
                             }
+                            .padding(.leading)
+                            .foregroundStyle(.black)
+                            .frame(width: 216, height: 44)
+                            .background(.clear)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                        }
+                        
+                        ForEach(SideMenuOptionModel.allCases) { option in
+                            Button(action: {
+                                selectedOption = option
+                            }, label: {
+                                SideMenuRowView(option: option, selectedOption: $selectedOption)
+                            })
                         }
                         
                         Spacer()
@@ -49,5 +69,5 @@ struct SideMenuView: View {
 }
 
 #Preview {
-    SideMenuView(isShowing: .constant(true))
+    SideMenuView(isShowing: .constant(true)).environmentObject(AuthViewModel())
 }

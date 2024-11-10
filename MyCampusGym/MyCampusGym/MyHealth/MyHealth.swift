@@ -14,37 +14,28 @@ struct MyHealthView: View {
     @State private var bmi: Double = 0.0
 
     var body: some View {
-        VStack {
-            Text("My Health")
-                .font(.largeTitle)
-                .padding()
+        Form {
+            Section(header: Text("Enter Your Health Data")) {
+                TextField("Weight (lbs)", text: $weight)
+                    .keyboardType(.decimalPad)
 
-            Form {
-                Section(header: Text("Enter Your Health Data")) {
-                    TextField("Weight (lbs)", text: $weight)
-                        .keyboardType(.decimalPad)
+                TextField("Height (feet)", text: $feet)
+                    .keyboardType(.numberPad)
 
-                    TextField("Height (feet)", text: $feet)
-                        .keyboardType(.numberPad)
-
-                    TextField("Height (inches)", text: $inches)
-                        .keyboardType(.numberPad)
-                }
-
-                Section(header: Text("Body Mass Index")) {
-                    Text("\(bmi, specifier: "%.2f")")
-                        .font(.title2)
-                }
-
-                Button("Update Health Data") {
-                    calculateBMI()
-                    saveHealthData()
-                }
-                .padding()
+                TextField("Height (inches)", text: $inches)
+                    .keyboardType(.numberPad)
             }
-        }
-        .padding()
-        .onAppear {
+
+            Section(header: Text("Body Mass Index")) {
+                Text("\(bmi, specifier: "%.2f")")
+                    .font(.title2)
+            }
+
+            Button("Update Health Data") {
+                calculateBMI()
+                saveHealthData()
+            }
+        }.onAppear {
             loadHealthData()
             calculateBMI()
         }
