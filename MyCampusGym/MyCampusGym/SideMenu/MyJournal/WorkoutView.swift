@@ -8,11 +8,15 @@
 import SwiftUI
 
 struct WorkoutView: View {
-    @EnvironmentObject var journal: Journal
+    @Binding var workouts: [Workout]
+    @Binding var showingNewWorkout: Bool
+    @Binding var journalService: JournalService
     @State private var workout = Workout(startTime: Date(), endTime: Date(), exercises: [], breakfast: "", lunch: "", dinner: "", snacks: "")
     @State private var isAddingExercise = false
+    @EnvironmentObject var viewModel:AuthViewModel
 
     var body: some View {
+
         Form {
             Section(header: Text("Workout Details")) {
                 DatePicker("Start Time", selection: $workout.startTime, displayedComponents: .hourAndMinute)
@@ -27,25 +31,27 @@ struct WorkoutView: View {
             }
 
             Section(header: Text("Exercises")) {
+                Button("Add Exercise") {
+                    isAddingExercise = true
+                }
+                
                 ForEach(workout.exercises) { exercise in
                     VStack(alignment: .leading) {
                         Text(exercise.name).font(.headline)
                         Text("Sets: \(exercise.sets), Reps: \(exercise.reps), Weight: \(exercise.weight) lbs")
                     }
                 }
-                
-                Button("Add Exercise") {
-                    isAddingExercise = true
-                }
             }
-        }
-        .navigationTitle("Record Workout")
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button("Save") {
-                    journal.addWorkout(workout)
+            
+            HStack {
+                Spacer()
+                Button("SAVE WORKOUT") {
+                    workouts.append(workout)
+                    journalService.createWorkout(uid: viewModel.currentSessionUser?.id ?? "hbvFjTdD7QSs6d8qbBDKc4j7tYb2", workout: workout)
                     workout = Workout(startTime: Date(), endTime: Date(), exercises: [], breakfast: "", lunch: "", dinner: "", snacks: "")
+                    showingNewWorkout = false
                 }
+                Spacer()
             }
         }
         .sheet(isPresented: $isAddingExercise) {
@@ -56,10 +62,12 @@ struct WorkoutView: View {
 
 struct WorkoutView_Previews: PreviewProvider {
     static var previews: some View {
-        let sampleJournal = Journal()
+        @State var sampleWorkouts = [Workout]()
+        @State var showingNewWorkout = true
+        @State var journalService:JournalService = JournalService()
         return NavigationView {
-            WorkoutView()
-                .environmentObject(sampleJournal)
+            WorkoutView(workouts: $sampleWorkouts, showingNewWorkout: $showingNewWorkout, journalService: $journalService)
+                .environmentObject(AuthViewModel())
         }
     }
 }
