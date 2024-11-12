@@ -7,12 +7,12 @@
 
 import SwiftUI
 
-struct SettingsView: View {
+struct MyFeed: View {
     var body: some View {
-        Text("Settings view")
+        Text("My Feed")
     }
 }
 
 #Preview {
-    SettingsView()
+    MyFeed()
 }

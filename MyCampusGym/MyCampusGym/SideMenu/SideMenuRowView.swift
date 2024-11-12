@@ -34,5 +34,5 @@ struct SideMenuRowView: View {
 }
 
 #Preview {
-    SideMenuRowView(option: .dashboard, selectedOption: .constant(.dashboard))
+    SideMenuRowView(option: .health, selectedOption: .constant(.health))
 }

@@ -8,34 +8,34 @@
 import Foundation
 
 enum SideMenuOptionModel: Int, CaseIterable {
-    case dashboard
-    case performance
-    case search
-    case notification
+//    case journal
+    case plan
+    case rewind
+    case health
     
     var title: String {
         switch self {
-        case .dashboard:
-            return "Dashboard"
-        case .performance:
-            return "Performance"
-        case .search:
-            return "Search"
-        case .notification:
-            return "Notification"
+//        case .journal:
+//            return "MyJournal"
+        case .plan:
+            return "MyPlan"
+        case .rewind:
+            return "MyRewind"
+        case .health:
+            return "MyHealth"
         }
     }
     
     var systemImageName: String {
         switch self {
-        case .dashboard:
-            return "filemenu.and.cursorarrow"
-        case .performance:
+//        case .journal:
+//            return "filemenu.and.cursorarrow"
+        case .plan:
+            return "figure.strengthtraining.traditional"
+        case .rewind:
             return "chart.bar"
-        case .search:
-            return "magnifyingglass"
-        case .notification:
-            return "bell"
+        case .health:
+            return "heart.fill"
         
         }
     }

@@ -25,15 +25,14 @@ struct SideMenuView: View {
                         SideMenuHeaderView()
                         
                         NavigationLink {
-                            ProfileView()
+                            MyJournalView()
                                 .environmentObject(viewModel)
-                                .navigationBarBackButtonHidden(true)
                         } label: {
                             HStack {
-                                Image(systemName: "person")
+                                Image(systemName: "filemenu.and.cursorarrow")
                                     .imageScale(.small)
                                 
-                                Text("Profile")
+                                Text("My Journal")
                                     .font(.subheadline)
                                 
                                 Spacer()
@@ -45,12 +44,92 @@ struct SideMenuView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                         }
                         
-                        ForEach(SideMenuOptionModel.allCases) { option in
+                        NavigationLink {
+                            MyPlan()
+                                .environmentObject(viewModel)
+                        } label: {
+                            HStack {
+                                Image(systemName: "figure.strengthtraining.traditional")
+                                    .imageScale(.small)
+                                
+                                Text("My Plan")
+                                    .font(.subheadline)
+                                
+                                Spacer()
+                            }
+                            .padding(.leading)
+                            .foregroundStyle(.black)
+                            .frame(width: 216, height: 44)
+                            .background(.clear)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                        }
+                        
+                        NavigationLink {
+                            MyRewind()
+                                .environmentObject(viewModel)
+                        } label: {
+                            HStack {
+                                Image(systemName: "chart.bar")
+                                    .imageScale(.small)
+                                
+                                Text("My Rewind")
+                                    .font(.subheadline)
+                                
+                                Spacer()
+                            }
+                            .padding(.leading)
+                            .foregroundStyle(.black)
+                            .frame(width: 216, height: 44)
+                            .background(.clear)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                        }
+                        
+                        /*ForEach(SideMenuOptionModel.allCases) { option in
                             Button(action: {
                                 selectedOption = option
                             }, label: {
                                 SideMenuRowView(option: option, selectedOption: $selectedOption)
                             })
+                        }*/
+                        
+                        NavigationLink {
+                            MyHealthView()
+                                .environmentObject(viewModel)
+                        } label: {
+                            HStack {
+                                Image(systemName: "heart.fill")
+                                    .imageScale(.small)
+                                
+                                Text("My Health")
+                                    .font(.subheadline)
+                                
+                                Spacer()
+                            }
+                            .padding(.leading)
+                            .foregroundStyle(.black)
+                            .frame(width: 216, height: 44)
+                            .background(.clear)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                        }
+                        
+                        NavigationLink {
+                            ProfileView()
+                                .environmentObject(viewModel)
+                        } label: {
+                            HStack {
+                                Image(systemName: "person")
+                                    .imageScale(.small)
+                                
+                                Text("Profile & Settings")
+                                    .font(.subheadline)
+                                
+                                Spacer()
+                            }
+                            .padding(.leading)
+                            .foregroundStyle(.black)
+                            .frame(width: 216, height: 44)
+                            .background(.clear)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
                         }
                         
                         Spacer()

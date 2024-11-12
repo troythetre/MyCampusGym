@@ -17,8 +17,6 @@ struct ContentView: View {
         NavigationStack {
             ZStack {
                 
-                Divider().foregroundColor(.gray)
-                
                 TabView() {
                     MyFitness().tabItem {
                         VStack {
@@ -26,25 +24,19 @@ struct ContentView: View {
                             Text("My Fitness")
                         }
                     }
-                    MyPlan().tabItem {
+                    MyBuddies().tabItem {
+                        Image(systemName: "person.3.fill")
                         VStack {
-                            Image(systemName: "figure.strengthtraining.traditional")
-                            Text("My Plan")
-                        }
-                    }
-                    MyHealthView().tabItem {
-                        VStack {
-                            Image(systemName: "heart.fill")
-                            Text("My Health")
+                            Text("My Buddies")
                         }
                     }
                     MyMentor().tabItem {
-                        Image(systemName: "person.2.fill")
+                        Image(systemName: "graduationcap")
                         VStack {
                             Text("My Mentor")
                         }
                     }
-                    SettingsView().tabItem {
+                    MyFeed().tabItem {
                         VStack {
                             Image(systemName: "book.fill")
                             Text("MyFeed")
