@@ -89,6 +89,7 @@ class AuthViewModel: ObservableObject {
 
     }
     
+    //Update Name is used to set the name of a user after creation in firebase
     func updateName() {
         let changeRequest = Auth.auth().currentUser?.createProfileChangeRequest()
         changeRequest?.displayName = "Brandon Holmes"

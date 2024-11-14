@@ -9,7 +9,7 @@ import SwiftUI
 import Foundation
 import FirebaseFirestore
 
-struct JournalService {
+class JournalService {
     
     let db = Firestore.firestore()
     

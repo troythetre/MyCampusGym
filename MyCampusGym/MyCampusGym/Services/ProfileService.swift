@@ -9,7 +9,7 @@ import SwiftUI
 import Foundation
 import FirebaseFirestore
 
-struct ProfileService {
+class ProfileService {
     let db = Firestore.firestore()
     
     func getProfile(uid:String, completion: @escaping (Profile) -> Void) {
