@@ -11,12 +11,14 @@ struct ProfileView: View {
     
     @EnvironmentObject var viewModel:AuthViewModel
     @Environment(\.dismiss) var dismiss
+    @State var profile:Profile = Profile()
+    private let profileService:ProfileService = ProfileService()
     
     var body: some View {
         List {
             Section {
                 NavigationLink{
-                    ProfileSettingsView().environmentObject(viewModel)
+                    ProfileSettingsView(profile: $profile).environmentObject(viewModel)
                 } label: {
                     HStack {
                         Text(viewModel.currentSessionUser?.initials ?? "T")
@@ -75,11 +77,16 @@ struct ProfileView: View {
                                    tintColor: .red)
                 }
             }
+        }.onAppear {
+            profileService.getProfile(uid: viewModel.currentSessionUser?.id ?? "") { p in
+                profile = p
+            }
         }
-        
     }
 }
 
 #Preview {
+    
+    @Previewable @State var profile:Profile = Profile(id: "1234", birthday: Calendar.current.date(from: DateComponents(year: 2024, month: 11, day: 11)), firstName: "Harry", campusName: "Hogwarts", campusId: "12", uid: "1a2b3c4d5e6f7g8h9i0j")
     ProfileView().environmentObject(AuthViewModel())
 }

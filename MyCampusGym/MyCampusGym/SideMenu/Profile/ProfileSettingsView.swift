@@ -10,46 +10,26 @@ import SwiftUI
 struct ProfileSettingsView: View {
     
     @EnvironmentObject var viewModel:AuthViewModel
+    @Binding var profile:Profile
     
     var body: some View {
         Form {
             Section("Personal Information") {
-                HStack {
-                    Text("Name")
-                    Spacer()
-                    Text(viewModel.currentSessionUser?.displayName ?? "Harry Potter")
-                        .font(.subheadline).foregroundColor(Color.gray)
-                    Image(systemName: "greaterthan")
-                }
-                HStack {
-                    Text("Email")
-                    Spacer()
-                    Text(viewModel.currentSessionUser?.email ?? "hpotter@hogwarts.edu")
-                        .font(.subheadline).foregroundColor(Color.gray)
-                    Image(systemName: "greaterthan")
-                }
-                HStack {
-                    Text("Birthday")
-                    Spacer()
-                    Text(viewModel.currentSessionUser?.email ?? "hpotter@hogwarts.edu")
-                        .font(.subheadline).foregroundColor(Color.gray)
-                    Image(systemName: "greaterthan")
-                }
+                ProfileSettingsRow(profile: $profile, field: $profile.firstName, label: "First Name")
+                ProfileSettingsRow(profile: $profile, field: $profile.lastName, label: "Last Name")
+                //ProfileSettingsRow(profile: $profile, field: $profile.birthday, label: "Birthday")
             }
             
             Section("Organization") {
-                HStack {
-                    Text("Campus")
-                    Spacer()
-                    Text("Hogwarts")
-                        .font(.subheadline).foregroundColor(Color.gray)
-                    Image(systemName: "greaterthan")
-                }
+                ProfileSettingsRow(profile: $profile, field: $profile.campusName, label: "Campus")
             }
         }
     }
 }
 
 #Preview {
-    ProfileSettingsView().environmentObject(AuthViewModel())
+    
+    @Previewable @State var profile:Profile = Profile(id: "1234", birthday: Calendar.current.date(from: DateComponents(year: 2024, month: 11, day: 11)), firstName: "Harry", campusName: "Hogwarts", campusId: "12", uid: "1a2b3c4d5e6f7g8h9i0j")
+    
+    ProfileSettingsView(profile: $profile).environmentObject(AuthViewModel())
 }

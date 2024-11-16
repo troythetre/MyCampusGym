@@ -11,8 +11,48 @@ import FirebaseFirestore
 
 class ProfileService {
     let db = Firestore.firestore()
+    let fs:FirestoreService = FirestoreService()
+    
+    func createProfile(uid:String, email:String, completion: @escaping (Profile) -> Void) {
+        //TO BE IMPLEMENTED (P.S. will need to handle name vs full name vs display name on user
+    }
     
     func getProfile(uid:String, completion: @escaping (Profile) -> Void) {
         
+        var profile = Profile(id:"", birthday:Date(), firstName: "", lastName:"", campusName: "", campusId: "", uid: "")
+        
+        db.collection("profiles").whereField("uid", isEqualTo: uid).getDocuments() { (querySnapshot, error) in
+            if let error = error {
+                print("Error querying document: \(error.localizedDescription)")
+                return
+            }
+            
+            // Handle the results
+            if let documents = querySnapshot?.documents, let document = documents.first {
+                let data = document.data()
+                
+                completion(Profile(
+                    id: data["uid"] as! String,
+                    birthday: self.fs.stringToDate(date: data["birthday"] as! String),
+                    firstName: data["firstName"] as! String,
+                    lastName: data["lastName"] as! String,
+                    campusName: data["campusName"] as! String,
+                    campusId: data["campusId"] as! String,
+                    uid: data["uid"] as! String
+                ))
+            }
+        }
+    }
+    
+    func saveProfile(profile:Profile) {
+        let data = [
+            "id": profile.id,
+            "birthday": fs.dateToString(date: profile.birthday),
+            "firstName": profile.firstName,
+            "lastName": profile.lastName,
+            "campusName": profile.campusName,
+            "campusId": profile.campusId,
+            "uid": profile.uid
+        ] as [String : Any]
     }
 }

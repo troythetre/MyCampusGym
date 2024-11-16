@@ -13,9 +13,24 @@ import Combine
 
 struct Profile: Identifiable, Codable {
     var id: String
-    var birthday: Date
+    var birthday: Date?
+    var firstName: String
+    var lastName: String
     var campusName: String
     var campusId: String
     var uid: String
+    var fullName:String {
+        return self.firstName + "" + " " + self.lastName
+    }
+    
+    init(id:String = "", birthday:Date? = nil, firstName:String = "", lastName:String = "", campusName:String = "", campusId:String = "", uid:String = "") {
+        self.id = id
+        self.birthday = birthday
+        self.campusName = campusName
+        self.campusId = campusId
+        self.uid = uid
+        self.firstName = firstName
+        self.lastName = lastName
+    }
     
 }
