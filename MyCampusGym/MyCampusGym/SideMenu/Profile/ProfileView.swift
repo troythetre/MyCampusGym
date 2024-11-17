@@ -30,12 +30,12 @@ struct ProfileView: View {
                             .clipShape(Circle())
                         
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(viewModel.currentSessionUser?.displayName ?? "Test User")
+                            Text(profile.fullName)
                                 .font(.subheadline)
                                 .fontWeight(.semibold)
                                 .padding(.top, 4)
                             
-                            Text(viewModel.currentSessionUser?.email ?? "name@domain.edu")
+                            Text(profile.email)
                                 .font(.footnote)
                                 .foregroundColor(.gray)
                         }

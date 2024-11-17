@@ -13,7 +13,7 @@ struct ProfileSettingEdit: View {
     @Binding var field:String
     var label:String
     var profileService:ProfileService = ProfileService()
-    
+    @Environment(\.dismiss) var dismiss
     
     var body: some View {
         ZStack {
@@ -22,6 +22,7 @@ struct ProfileSettingEdit: View {
                     Spacer()
                     Button {
                         profileService.saveProfile(profile:profile)
+                        dismiss()
                     } label: {
                         Text("Save")
                     }

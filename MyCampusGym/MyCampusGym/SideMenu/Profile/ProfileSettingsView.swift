@@ -17,6 +17,7 @@ struct ProfileSettingsView: View {
             Section("Personal Information") {
                 ProfileSettingsRow(profile: $profile, field: $profile.firstName, label: "First Name")
                 ProfileSettingsRow(profile: $profile, field: $profile.lastName, label: "Last Name")
+                ProfileSettingsRow(profile: $profile, field: $profile.email, label: "Email", readOnly: true)
                 //ProfileSettingsRow(profile: $profile, field: $profile.birthday, label: "Birthday")
             }
             

@@ -31,7 +31,7 @@ struct MyJournalView: View {
                     }
                 }
             }
-            //.navigationTitle("My Journal")
+            .navigationTitle("My Journal")
             .sheet(isPresented: $showingNewWorkout) {
                 WorkoutView(workouts: $workouts, showingNewWorkout: $showingNewWorkout, journalService: $journalService).environmentObject(viewModel)
             }.onAppear {

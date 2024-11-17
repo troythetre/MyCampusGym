@@ -19,8 +19,6 @@ class ProfileService {
     
     func getProfile(uid:String, completion: @escaping (Profile) -> Void) {
         
-        var profile = Profile(id:"", birthday:Date(), firstName: "", lastName:"", campusName: "", campusId: "", uid: "")
-        
         db.collection("profiles").whereField("uid", isEqualTo: uid).getDocuments() { (querySnapshot, error) in
             if let error = error {
                 print("Error querying document: \(error.localizedDescription)")
@@ -32,19 +30,23 @@ class ProfileService {
                 let data = document.data()
                 
                 completion(Profile(
-                    id: data["uid"] as! String,
+                    id: document.documentID,
                     birthday: self.fs.stringToDate(date: data["birthday"] as! String),
                     firstName: data["firstName"] as! String,
                     lastName: data["lastName"] as! String,
                     campusName: data["campusName"] as! String,
                     campusId: data["campusId"] as! String,
-                    uid: data["uid"] as! String
+                    uid: data["uid"] as! String,
+                    email: data["email"] as! String
                 ))
             }
         }
     }
     
     func saveProfile(profile:Profile) {
+        
+        let documentRef = db.collection("profiles").document(profile.id)
+        
         let data = [
             "id": profile.id,
             "birthday": fs.dateToString(date: profile.birthday),
@@ -52,7 +54,17 @@ class ProfileService {
             "lastName": profile.lastName,
             "campusName": profile.campusName,
             "campusId": profile.campusId,
-            "uid": profile.uid
+            "uid": profile.uid,
+            "email:": profile.email
         ] as [String : Any]
+        
+        documentRef.updateData(data) { error in
+            if let error = error {
+                print("Error updating document: \(error.localizedDescription)")
+            } else {
+                print("Document successfully updated")
+            }
+        }
+
     }
 }

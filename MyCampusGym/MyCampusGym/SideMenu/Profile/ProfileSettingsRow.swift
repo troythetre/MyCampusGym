@@ -12,11 +12,14 @@ struct ProfileSettingsRow: View {
     @Binding var profile:Profile
     @Binding var field:String
     var label:String
+    var readOnly:Bool = false
     
     
     var body: some View {
         NavigationLink {
-            ProfileSettingEdit(profile: $profile, field: $field, label: label)
+            if(!readOnly) {
+                ProfileSettingEdit(profile: $profile, field: $field, label: label)
+            }
         } label: {
             HStack {
                 Text(label).foregroundColor(Color.black)
@@ -24,7 +27,7 @@ struct ProfileSettingsRow: View {
                 Text(field)
                     .font(.subheadline).foregroundColor(Color.gray)
             }
-        }
+        }.disabled(readOnly)
     }
 }
 
