@@ -1,5 +1,4 @@
-# Schema
-## MyCampusGym
+# Schema - MyCampusGym
 
 ### Campuses
 > The Campuses collection contains a document for each Campus that uses MyCampusGym and contains general informatino about the institution. This collection is referenced by many other collections.
