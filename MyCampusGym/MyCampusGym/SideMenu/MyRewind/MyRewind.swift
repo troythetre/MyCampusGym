@@ -9,7 +9,8 @@ import SwiftUI
 
 struct MyRewind: View {
     var body: some View {
-        Text("My Rewind")
+        Text("My Rewind").font(.title)
+        Text("(Coming Soon)")
     }
 }
 

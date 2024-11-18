@@ -11,6 +11,8 @@ struct SideMenuView: View {
     @Binding var isShowing: Bool
     @State private var selectedOption: SideMenuOptionModel?
     @EnvironmentObject var viewModel: AuthViewModel
+    @State var profile:Profile = Profile()
+    private let profileService:ProfileService = ProfileService()
     
     var body: some View {
         ZStack {
@@ -22,7 +24,7 @@ struct SideMenuView: View {
                 
                 HStack {
                     VStack(alignment: .leading) {
-                        SideMenuHeaderView()
+                        SideMenuHeaderView(profile: profile)
                         
                         NavigationLink {
                             MyJournalView()
@@ -144,6 +146,11 @@ struct SideMenuView: View {
         }
         .transition(.move(edge: .leading))
         .animation(.easeInOut, value: isShowing)
+        .onAppear {
+            profileService.getProfile(uid: viewModel.currentSessionUser?.id ?? "") { p in
+                profile = p
+            }
+        }
     }
 }
 

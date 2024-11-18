@@ -9,7 +9,8 @@ import SwiftUI
 
 struct MyClassesView: View {
     var body: some View {
-        Text("My Classes")
+        Text("My Classes").font(.title)
+        Text("(Coming Soon)")
     }
 }
 

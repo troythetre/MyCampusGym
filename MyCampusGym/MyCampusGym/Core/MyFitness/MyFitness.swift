@@ -9,7 +9,35 @@ import SwiftUI
 
 struct MyFitness: View {
     var body: some View {
-        Text("My Fitness")
+        NavigationView() {
+            VStack {
+                NavigationLink {
+                    MyClassesView()
+                } label: {
+                    Text("Classes")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .padding()
+                        .background(
+                            RoundedRectangle(cornerRadius: 10)
+                                .stroke(Color.blue, lineWidth: 5)
+                        )
+                }
+                NavigationLink {
+                    OccupancyView()
+                } label: {
+                    Text("Occupancy & Hours\n(Coming Soon)")
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .padding()
+                        .background(
+                            RoundedRectangle(cornerRadius: 10)
+                                .stroke(Color.blue, lineWidth: 5)
+                        )
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .padding()
+        }
     }
 }
 

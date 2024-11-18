@@ -21,6 +21,12 @@ struct User: Identifiable, Codable {
         
         return ""
     }
+    
+    init(id:String = "", displayName:String = "", email:String = "") {
+        self.id = id
+        self.displayName = displayName
+        self.email = email
+    }
 }
 
 extension User {

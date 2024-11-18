@@ -1,0 +1,38 @@
+//
+//  FirebaseService.swift
+//  MyCampusGym
+//
+//  Created by Brandon Holmes on 11/14/24.
+//
+
+import Foundation
+
+class FirestoreService {
+    
+    func dateToString(date:Date?) -> String {
+        if(date != nil) {
+            let year = String(Calendar.current.component(.year, from: date!))
+            var month = String(Calendar.current.component(.month, from: date!))
+            if month.count < 2 {
+                month = "0" + month
+            }
+            var day = String(Calendar.current.component(.day, from: date!))
+            if day.count < 2 {
+                day = "0" + day
+            }
+            return "\(year)-\(month)-\(day)"
+        }
+        return ""
+    }
+    
+    func stringToDate(date:String) -> Date {
+        if(date != "") {
+            let splicedDate = date.split(separator: "-")
+            let year = Int(splicedDate[0])
+            let month = Int(splicedDate[1])
+            let day = Int(splicedDate[2])
+            return Calendar.current.date(from: DateComponents(year: year, month: month, day: day))!
+        }
+        return Date()
+    }
+}
