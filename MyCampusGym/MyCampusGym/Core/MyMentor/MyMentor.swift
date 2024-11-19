@@ -9,8 +9,10 @@ import SwiftUI
 
 struct MyMentor: View {
     var body: some View {
-        Text("My Mentor").font(.title)
-        Text("(Coming Soon)")
+        VStack{
+            Text("My Mentor").font(.title)
+            Text("(Coming Soon)")
+        }
     }
 }
 
