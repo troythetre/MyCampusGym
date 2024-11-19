@@ -9,14 +9,14 @@ import SwiftUI
 import FirebaseCore
 import FirebaseFirestore
 import FirebaseAuth
-
+import GooglePlaces
 
 class AppDelegate: NSObject, UIApplicationDelegate {
   func application(_ application: UIApplication,
                    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
-    FirebaseApp.configure()
-
-    return true
+      FirebaseApp.configure()
+      GMSPlacesClient.provideAPIKey("AIzaSyDyoaDRrzn1eowF6SQAmPic5MVMPt9Xbzo")
+      return true
   }
 }
 

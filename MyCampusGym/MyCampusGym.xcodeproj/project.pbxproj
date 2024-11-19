@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		CABB10BD2CEC60BA00BB1362 /* GooglePlaces in Frameworks */ = {isa = PBXBuildFile; productRef = CABB10BC2CEC60BA00BB1362 /* GooglePlaces */; };
+		CABB10BF2CEC60BA00BB1362 /* GooglePlacesSwift in Frameworks */ = {isa = PBXBuildFile; productRef = CABB10BE2CEC60BA00BB1362 /* GooglePlacesSwift */; };
 		CAC560172CC08E720046BDC7 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = CAC560162CC08E720046BDC7 /* FirebaseAuth */; };
 		CAC5601B2CC08E720046BDC7 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = CAC5601A2CC08E720046BDC7 /* FirebaseCore */; };
 		CAC5601F2CC08E720046BDC7 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = CAC5601E2CC08E720046BDC7 /* FirebaseFirestore */; };
@@ -83,7 +85,9 @@
 				CAC560252CC08E720046BDC7 /* FirebaseInstallations in Frameworks */,
 				CAC5601B2CC08E720046BDC7 /* FirebaseCore in Frameworks */,
 				CAC560172CC08E720046BDC7 /* FirebaseAuth in Frameworks */,
+				CABB10BD2CEC60BA00BB1362 /* GooglePlaces in Frameworks */,
 				CAC5601F2CC08E720046BDC7 /* FirebaseFirestore in Frameworks */,
+				CABB10BF2CEC60BA00BB1362 /* GooglePlacesSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -148,6 +152,8 @@
 				CAC5601A2CC08E720046BDC7 /* FirebaseCore */,
 				CAC5601E2CC08E720046BDC7 /* FirebaseFirestore */,
 				CAC560242CC08E720046BDC7 /* FirebaseInstallations */,
+				CABB10BC2CEC60BA00BB1362 /* GooglePlaces */,
+				CABB10BE2CEC60BA00BB1362 /* GooglePlacesSwift */,
 			);
 			productName = MyCampusGym;
 			productReference = CA79B9A02CAB90DD00D0EDDF /* MyCampusGym.app */;
@@ -233,6 +239,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				CAC560132CC08E720046BDC7 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				CABB10BB2CEC60BA00BB1362 /* XCRemoteSwiftPackageReference "ios-places-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = CA79B9A12CAB90DD00D0EDDF /* Products */;
@@ -607,6 +614,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		CABB10BB2CEC60BA00BB1362 /* XCRemoteSwiftPackageReference "ios-places-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googlemaps/ios-places-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.2.0;
+			};
+		};
 		CAC560132CC08E720046BDC7 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
@@ -618,6 +633,16 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		CABB10BC2CEC60BA00BB1362 /* GooglePlaces */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CABB10BB2CEC60BA00BB1362 /* XCRemoteSwiftPackageReference "ios-places-sdk" */;
+			productName = GooglePlaces;
+		};
+		CABB10BE2CEC60BA00BB1362 /* GooglePlacesSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CABB10BB2CEC60BA00BB1362 /* XCRemoteSwiftPackageReference "ios-places-sdk" */;
+			productName = GooglePlacesSwift;
+		};
 		CAC560162CC08E720046BDC7 /* FirebaseAuth */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = CAC560132CC08E720046BDC7 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
