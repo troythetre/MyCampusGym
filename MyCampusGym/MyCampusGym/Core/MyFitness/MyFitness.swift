@@ -12,46 +12,70 @@ struct MyFitness: View {
     @EnvironmentObject var viewModel: AuthViewModel
     var profileService = ProfileService()
     @State var profile:Profile = Profile(campusName:"Test Campus")
+    var safeHeight:Double
     
     var body: some View {
+        
         NavigationView() {
-            VStack {
+            
+            VStack(spacing: 16) {
                 NavigationLink {
                     MyClassesView()
                 } label: {
-                    Text("Classes")
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .padding()
-                        .background(
-                            RoundedRectangle(cornerRadius: 10)
-                                .stroke(Color.blue, lineWidth: 5)
-                        )
+                    IconView(imageName: "classesIcon", text: "Classes")
+                        .frame(maxWidth: safeHeight / 2, maxHeight: safeHeight / 2)
                 }
+                
                 NavigationLink {
-                    OccupancyView(profile: profile)
+                    OccupancyView(profile:profile)
                 } label: {
-                    Text("Occupancy & Hours\n(Coming Soon)")
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .padding()
-                        .background(
-                            RoundedRectangle(cornerRadius: 10)
-                                .stroke(Color.blue, lineWidth: 5)
-                        )
+                    IconView(imageName: "facilityIcon", text: "Facility Hours\n& Occupancy")
+                        .frame(maxWidth: safeHeight / 2, maxHeight: safeHeight / 2)
+                    
                 }
             }
+            .padding(.bottom, 50)
             .onAppear() {
                 profileService.getProfile(uid: viewModel.currentSessionUser?.id ?? "") { p in
                     profile = p
-                    print("profile = " + profile.id)
                 }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .padding()
         }
     }
 }
 
+struct IconView: View {
+    let imageName: String
+    let text: String
+    
+    var body: some View {
+        ZStack {
+            
+            Image(imageName)
+                .resizable()
+                .scaledToFill()
+                .clipped()
+            
+            
+            Color.black.opacity(0.5)
+            
+            
+            Text(text)
+                .font(.largeTitle)
+                .foregroundColor(.white)
+                .bold()
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .cornerRadius(10)
+    }
+}
+
 #Preview {
-    MyFitness(profile:Profile())
+    
+    GeometryReader { geometry in
+        let safePreviewHeight = geometry.size.height - geometry.safeAreaInsets.top - geometry.safeAreaInsets.bottom
+        MyFitness(safeHeight: safePreviewHeight).environmentObject(AuthViewModel())
+    }
 }

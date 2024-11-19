@@ -15,9 +15,17 @@ struct FacilityRowView: View {
         VStack(alignment: .leading) {
             Text(facility.name).font(.title)
             HStack {
-                Text("STATUS: static")
-                Text("OCCUPANCY: Not Available")
+                Circle()
+                    .fill(Color.green)
+                    .frame(width: 5, height: 5)
+                Text("Open")
+                Text(" | ")
+                Circle()
+                    .fill(Color.gray)
+                    .frame(width: 5, height: 5)
+                Text("Occupancy Not Available")
             }.font(.subheadline)
+            
         }
     }
 }

@@ -25,10 +25,7 @@ struct OccupancyView: View {
             }
         }.onAppear() {
             facilityService.getFacilities(campusId: profile.campusId) { f in
-                print("Query complete.")
                 facilities = f
-                print("Facilities: ")
-                print(facilities)
             }
         }
     }

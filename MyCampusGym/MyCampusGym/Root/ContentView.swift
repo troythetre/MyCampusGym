@@ -8,58 +8,66 @@
 import SwiftUI
 
 struct ContentView: View {
-
+    
     @State private var showMenu = false
     @State private var tabSelection = 1
     @EnvironmentObject var viewModel: AuthViewModel
     
     var body: some View {
+        
         NavigationStack {
-            ZStack {
+            
+            GeometryReader { geometry in
                 
-                TabView() {
-                    MyFitness()
-                        .environmentObject(viewModel)
-                        .tabItem {
-                        VStack {
-                            Image(systemName: "dumbbell")
-                            Text("My Fitness")
+                let safeHeight = geometry.size.height - geometry.safeAreaInsets.top - geometry.safeAreaInsets.bottom
+                
+                ZStack {
+                    
+                    TabView() {
+                        MyFitness(safeHeight: safeHeight)
+                            .environmentObject(viewModel)
+                            .tabItem {
+                                VStack {
+                                    Image(systemName: "dumbbell")
+                                    Text("My Fitness")
+                                }
+                            }
+                        MyBuddies().tabItem {
+                            Image(systemName: "person.3.fill")
+                            VStack {
+                                Text("My Buddies")
+                            }
+                        }
+                        MyMentor().tabItem {
+                            Image(systemName: "graduationcap")
+                            VStack {
+                                Text("My Mentor")
+                            }
+                        }
+                        MyFeed().tabItem {
+                            VStack {
+                                Image(systemName: "book.fill")
+                                Text("MyFeed")
+                            }
                         }
                     }
-                    MyBuddies().tabItem {
-                        Image(systemName: "person.3.fill")
-                        VStack {
-                            Text("My Buddies")
-                        }
-                    }
-                    MyMentor().tabItem {
-                        Image(systemName: "graduationcap")
-                        VStack {
-                            Text("My Mentor")
-                        }
-                    }
-                    MyFeed().tabItem {
-                        VStack {
-                            Image(systemName: "book.fill")
-                            Text("MyFeed")
-                        }
-                    }
+                    
+                    SideMenuView(isShowing: $showMenu).environmentObject(viewModel)
                 }
-                
-                SideMenuView(isShowing: $showMenu).environmentObject(viewModel)
-            }
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button(action: {
-                        showMenu.toggle()
-                    }, label: {
-                        Image(systemName: "line.3.horizontal")
-                    })
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button(action: {
+                            showMenu.toggle()
+                        }, label: {
+                            Image(systemName: "line.3.horizontal")
+                        })
+                    }
                 }
             }
         }
     }
 }
+    
 
 #Preview {
     ContentView().environmentObject(AuthViewModel())
