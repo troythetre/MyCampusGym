@@ -18,7 +18,9 @@ struct ContentView: View {
             ZStack {
                 
                 TabView() {
-                    MyFitness().tabItem {
+                    MyFitness()
+                        .environmentObject(viewModel)
+                        .tabItem {
                         VStack {
                             Image(systemName: "dumbbell")
                             Text("My Fitness")
@@ -46,9 +48,6 @@ struct ContentView: View {
                 
                 SideMenuView(isShowing: $showMenu).environmentObject(viewModel)
             }
-            //.toolbar(showMenu ? .hidden: .visible, for: .navigationBar)
-            //.navigationTitle("Home")
-            //.navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(action: {

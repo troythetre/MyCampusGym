@@ -8,6 +8,11 @@
 import SwiftUI
 
 struct MyFitness: View {
+    
+    @EnvironmentObject var viewModel: AuthViewModel
+    var profileService = ProfileService()
+    @State var profile:Profile = Profile(campusName:"Test Campus")
+    
     var body: some View {
         NavigationView() {
             VStack {
@@ -23,7 +28,7 @@ struct MyFitness: View {
                         )
                 }
                 NavigationLink {
-                    OccupancyView()
+                    OccupancyView(profile: profile)
                 } label: {
                     Text("Occupancy & Hours\n(Coming Soon)")
                         .multilineTextAlignment(.center)
@@ -35,6 +40,12 @@ struct MyFitness: View {
                         )
                 }
             }
+            .onAppear() {
+                profileService.getProfile(uid: viewModel.currentSessionUser?.id ?? "") { p in
+                    profile = p
+                    print("profile = " + profile.id)
+                }
+            }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .padding()
         }
@@ -42,5 +53,5 @@ struct MyFitness: View {
 }
 
 #Preview {
-    MyFitness()
+    MyFitness(profile:Profile())
 }

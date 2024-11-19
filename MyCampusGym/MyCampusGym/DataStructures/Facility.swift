@@ -13,5 +13,12 @@ struct Facility: Identifiable {
     var name:String
     var campusId:String
     var campusName:String
+    
+    init(id:String = "", name:String = "", campusId:String="", campusName:String="") {
+        self.id = id
+        self.name = name
+        self.campusId = campusId
+        self.campusName = campusName
+    }
 }
 

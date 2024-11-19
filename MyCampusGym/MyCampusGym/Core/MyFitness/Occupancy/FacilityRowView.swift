@@ -8,11 +8,20 @@
 import SwiftUI
 
 struct FacilityRowView: View {
+    
+    var facility:Facility
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack(alignment: .leading) {
+            Text(facility.name).font(.title)
+            HStack {
+                Text("STATUS: static")
+                Text("OCCUPANCY: Not Available")
+            }.font(.subheadline)
+        }
     }
 }
 
 #Preview {
-    FacilityRowView()
+    FacilityRowView(facility: Facility(name:"Facility Name"))
 }

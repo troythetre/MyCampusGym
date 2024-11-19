@@ -14,7 +14,35 @@ class FacilityService {
     let db = Firestore.firestore()
     
     func getFacilities(campusId:String, completion: @escaping ([Facility]) -> Void) {
-        
+        if(campusId != "") {
+            
+            db.collection("facilities")
+                .whereField("campusId", isEqualTo: campusId)
+                .order(by: "name")
+                .getDocuments(source: .server) { (snapshot, error) in
+                    if let error = error {
+                        print("Error getting documents: \(error)")
+                        return
+                    }
+                    
+                    guard let documents = snapshot?.documents else {
+                        print("No documents found")
+                        return
+                    }
+                    
+                    let facilities: [Facility] = documents.compactMap { (facility) -> Facility? in
+                        let data = facility.data()
+                        
+                        return Facility(
+                            id:facility.documentID,
+                            name:data["name"] as! String,
+                            campusId:data["campusId"] as! String,
+                            campusName:data["campusName"] as! String
+                        )
+                    }
+                    completion(facilities)
+                }
+        }
     }
     
 }
