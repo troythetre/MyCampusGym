@@ -37,7 +37,8 @@ class FacilityService {
                             id:facility.documentID,
                             name:data["name"] as! String,
                             campusId:data["campusId"] as! String,
-                            campusName:data["campusName"] as! String
+                            campusName:data["campusName"] as! String,
+                            placeId:data["placeId"] as! String
                         )
                     }
                     completion(facilities)
@@ -45,4 +46,21 @@ class FacilityService {
         }
     }
     
+    func updatePlaceId(facilityId:String, placeId:String) {
+        
+        let documentRef = db.collection("facilities").document(facilityId)
+        
+        let data = [
+            "placeId": placeId
+        ] as [String : Any]
+        
+        documentRef.updateData(data) { error in
+            if let error = error {
+                print("Error updating document: \(error.localizedDescription)")
+            } else {
+                print("Document successfully updated")
+            }
+        }
+
+    }
 }

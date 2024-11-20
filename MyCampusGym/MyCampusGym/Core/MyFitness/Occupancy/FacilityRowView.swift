@@ -10,6 +10,7 @@ import SwiftUI
 struct FacilityRowView: View {
     
     var facility:Facility
+    var fs:FacilityService = FacilityService()
     
     var body: some View {
         VStack(alignment: .leading) {
@@ -26,6 +27,19 @@ struct FacilityRowView: View {
                 Text("Occupancy Not Available")
             }.font(.subheadline)
             
+        }
+        .onAppear {
+            if(facility.placeId == "Not Found" || facility.placeId == ""){
+                print("Getting PlaceID for \(facility.name)")
+                let helper = GooglePlacesHelper()
+                helper.fetchPlaceID(for: facility.name) { fetchedPlaceID in
+                    DispatchQueue.main.async {
+                        fs.updatePlaceId(
+                            facilityId: facility.id,
+                            placeId: fetchedPlaceID ?? "Not Found")
+                    }
+                }
+            }
         }
     }
 }

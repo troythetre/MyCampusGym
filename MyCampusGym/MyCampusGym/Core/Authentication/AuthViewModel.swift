@@ -57,6 +57,13 @@ class AuthViewModel: ObservableObject {
     func createUser(withEmail email: String, password: String, fullName: String) async throws {
         //print("Create User 27") //For debugging only
         Auth.auth().createUser(withEmail: email.trimmingCharacters(in: .whitespaces), password: password) { authResult, error in
+            if let error = error as NSError? {
+                print("Error querying document: \(error.localizedDescription)")
+                print("Error code: \(error.code)")
+                print("User info: \(error.userInfo)")
+                return
+            }
+            
             self.currentSessionUser = User(
                 id: (authResult?.user.uid)!,
                 displayName: authResult?.user.displayName ?? "",
