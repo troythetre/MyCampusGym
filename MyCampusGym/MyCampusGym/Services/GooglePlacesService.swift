@@ -10,17 +10,16 @@ import SwiftUI
 import GooglePlaces
 
 struct GooglePlacesHelper {
-    let apiKey:String = "AIzaSyDyoaDRrzn1eowF6SQAmPic5MVMPt9Xbzo"
+    
+    @State var errorMessage:String?
     
     func fetchPlaceID(for locationName: String, completion: @escaping (String?) -> Void) {
-        // Initialize the GMSPlacesClient
+        
         let placesClient = GMSPlacesClient.shared()
         
-        // Create an autocomplete filter (optional)
         let filter = GMSAutocompleteFilter()
-        filter.type = .noFilter // You can set .city, .address, etc. based on the query
+        filter.types = []
         
-        // Call the autocomplete query
         placesClient.findAutocompletePredictions(
             fromQuery: locationName,
             filter: filter,
@@ -32,15 +31,41 @@ struct GooglePlacesHelper {
                 return
             }
             
-            // Check if predictions are available
             guard let predictions = predictions, let firstPrediction = predictions.first else {
                 print("No predictions found for \(locationName)")
                 completion(nil)
                 return
             }
             
-            // Return the placeID of the first prediction
             completion(firstPrediction.placeID)
         }
     }
+
+    func fetchOpeningHours(for placeID: String) {
+        /*let placesClient = GMSPlacesClient.shared()
+        
+        // Specify the fields you want to fetch
+        let fields: GMSPlaceField = [.openingHours, .name]
+        
+        placesClient.fetchPlace(fromPlaceID: placeID, placeFields: fields, sessionToken: nil) { place, error in
+            if let error = error {
+                self.errorMessage = error.localizedDescription
+                return
+            }
+            
+            guard let place = place else {
+                self.errorMessage = "Failed to fetch place details."
+                return
+            }
+            
+            if let openingHours = place.openingHours {
+                // Format the opening hours
+                let weekdayText = openingHours.weekdayText?.joined(separator: "\n") ?? "No data available"
+                //self.openingHours = "Opening Hours:\n\(weekdayText)"
+            } else {
+                //self.openingHours = "No opening hours available."
+            }
+        }*/
+    }
+    
 }

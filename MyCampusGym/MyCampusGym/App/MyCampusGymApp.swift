@@ -21,7 +21,6 @@ class AppDelegate: NSObject, UIApplicationDelegate {
   }
 }
 
-
 @main
 struct MyCampusGymApp: App {
     @StateObject var viewModel = AuthViewModel()

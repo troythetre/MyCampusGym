@@ -14,18 +14,25 @@ struct OccupancyView: View {
     @State var facilities:[Facility] = [Facility]()
     
     var body: some View {
-        List {
-            if(facilities.count > 0) {
+        if(facilities.count > 0){
+            List {
                 ForEach(facilities) { facility in
                     FacilityRowView(facility:facility)
                 }
-            } else {
-                Text("No Facilities Found for\n\(profile.campusName)")
-                    .multilineTextAlignment(.center)
+            }.onAppear() {
+                facilityService.getFacilities(campusId: profile.campusId) { f in
+                    facilities = f
+                }
             }
-        }.onAppear() {
-            facilityService.getFacilities(campusId: profile.campusId) { f in
-                facilities = f
+        }
+        else {
+            VStack {
+                Text("No Facilities Found.\nEnsure you have selected a\nCampus in your profile.")
+                    .multilineTextAlignment(.center)
+            }.onAppear() {
+                facilityService.getFacilities(campusId: profile.campusId) { f in
+                    facilities = f
+                }
             }
         }
     }

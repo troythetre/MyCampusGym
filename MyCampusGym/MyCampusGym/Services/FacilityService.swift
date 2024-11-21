@@ -38,7 +38,8 @@ class FacilityService {
                             name:data["name"] as! String,
                             campusId:data["campusId"] as! String,
                             campusName:data["campusName"] as! String,
-                            placeId:data["placeId"] as! String
+                            placeId:data["placeId"] as! String,
+                            postalCode:data["postalCode"] as! String
                         )
                     }
                     completion(facilities)
@@ -63,4 +64,38 @@ class FacilityService {
         }
 
     }
+    
+    func createProfile(uid:String, workout:Workout) {
+        
+        var exercises: [[String:Any]] = [[String:Any]]()
+        
+        for exercise in workout.exercises {
+            let newDict = [
+                "name": exercise.name,
+                "sets": exercise.sets,
+                "reps": exercise.reps,
+                "weight": exercise.weight
+            ] as [String : Any]
+            exercises.append(newDict)
+        }
+        
+        db.collection("workouts").addDocument(data: [
+            "startTime": workout.startTime,
+            "endTime": workout.endTime,
+            "exercises": exercises,
+            "breakfast": workout.breakfast,
+            "lunch": workout.lunch,
+            "dinner": workout.dinner,
+            "snacks": workout.snacks,
+            "uid": uid
+        ]) { error in
+            if let error = error {
+                print("Error adding document: \(error)")
+            } else {
+                print("Document added with auto-generated ID!")
+            }
+        }
+
+    }
+    
 }

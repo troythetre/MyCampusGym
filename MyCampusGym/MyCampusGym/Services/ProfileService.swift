@@ -14,7 +14,40 @@ class ProfileService {
     let fs:FirestoreService = FirestoreService()
     
     func createProfile(uid:String, email:String, completion: @escaping (Profile) -> Void) {
-        //TO BE IMPLEMENTED (P.S. will need to handle name vs full name vs display name on user
+        
+        db.collection("profiles").addDocument(data: [
+            "uid": uid,
+            "email": email,
+            "birthday": "",
+            "campusName": "",
+            "campusId": "",
+            "firstName": "",
+            "id": ""
+        ]) { error in
+            if let error = error {
+                print("Error adding document: \(error)")
+            } else {
+                print("Document added with auto-generated ID!")
+            }
+        }
+        
+        db.collection("profiles").whereField("uid", isEqualTo: uid).getDocuments() { (querySnapshot, error) in
+            if let documents = querySnapshot?.documents, let document = documents.first {
+                let data = [
+                    "id": document.documentID
+                    ]
+                
+                let documentRef = self.db.collection("profiles").document(data["id"] ?? "")
+                
+                documentRef.updateData(data) { error in
+                    if let error = error {
+                        print("Error updating document: \(error.localizedDescription)")
+                    } else {
+                        print("Document successfully updated")
+                    }
+                }
+            }
+        }
     }
     
     func getProfile(uid:String, completion: @escaping (Profile) -> Void) {
@@ -32,12 +65,12 @@ class ProfileService {
                 completion(Profile(
                     id: document.documentID,
                     birthday: self.fs.stringToDate(date: data["birthday"] as! String),
-                    firstName: data["firstName"] as! String,
-                    lastName: data["lastName"] as! String,
-                    campusName: data["campusName"] as! String,
-                    campusId: data["campusId"] as! String,
-                    uid: data["uid"] as! String,
-                    email: data["email"] as! String
+                    firstName: data["firstName"] as? String ?? "",
+                    lastName: data["lastName"] as? String ?? "",
+                    campusName: data["campusName"] as? String ?? "",
+                    campusId: data["campusId"] as? String ?? "",
+                    uid: data["uid"] as? String ?? "",
+                    email: data["email"] as? String ?? ""
                 ))
             }
         }
@@ -55,7 +88,7 @@ class ProfileService {
             "campusName": profile.campusName,
             "campusId": profile.campusId,
             "uid": profile.uid,
-            "email:": profile.email
+            "email": profile.email
         ] as [String : Any]
         
         documentRef.updateData(data) { error in

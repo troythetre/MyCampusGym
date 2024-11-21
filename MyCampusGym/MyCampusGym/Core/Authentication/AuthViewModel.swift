@@ -17,6 +17,7 @@ class AuthViewModel: ObservableObject {
     @Published var isLoggedIn = false
     var willChange = PassthroughSubject<AuthViewModel, Never>()
     @Published var currentSessionUser: User?
+    var ps:ProfileService = ProfileService()
     
     func listenAuthenticationState() {
         handle = Auth.auth().addStateDidChangeListener { (auth, user) in
@@ -80,6 +81,10 @@ class AuthViewModel: ObservableObject {
                     
                 }
             self.currentSessionUser?.displayName = fullName
+            
+            self.ps.createProfile(uid: self.currentSessionUser?.id ?? "", email: self.currentSessionUser?.email ?? "") { p in
+                
+            }
         }
         
         
