@@ -33,6 +33,6 @@ class FirestoreService {
             let day = Int(splicedDate[2])
             return Calendar.current.date(from: DateComponents(year: year, month: month, day: day))!
         }
-        return Date()
+        return Calendar.current.date(from: DateComponents(year: 1900, month: 12, day: 31))!
     }
 }
