@@ -92,14 +92,6 @@ struct SideMenuView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                         }
                         
-                        /*ForEach(SideMenuOptionModel.allCases) { option in
-                            Button(action: {
-                                selectedOption = option
-                            }, label: {
-                                SideMenuRowView(option: option, selectedOption: $selectedOption)
-                            })
-                        }*/
-                        
                         NavigationLink {
                             MyHealthView()
                                 .environmentObject(viewModel)
@@ -142,6 +134,29 @@ struct SideMenuView: View {
                             .frame(width: 216, height: 44)
                             .background(.clear)
                             .clipShape(RoundedRectangle(cornerRadius: 10))
+                        }
+                        
+                        if($profile.isAdmin.wrappedValue == true) {
+                            NavigationLink {
+                                AdminView(profile:profile)
+                            } label: {
+                                HStack {
+                                    Image(systemName: "gear")
+                                        .imageScale(.small)
+                                        .foregroundColor(.primary)
+                                    
+                                    Text("Campus Administration")
+                                        .font(.subheadline)
+                                        .foregroundColor(.primary)
+                                    
+                                    Spacer()
+                                }
+                                .padding(.leading)
+                                .foregroundStyle(.black)
+                                .frame(width: 216, height: 44)
+                                .background(.clear)
+                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                            }
                         }
                         
                         Spacer()

@@ -11,22 +11,24 @@ struct FacilityRowView: View {
     
     var facility:Facility
     var fs:FacilityService = FacilityService()
+    var adminView:Bool = false
     
     var body: some View {
         VStack(alignment: .leading) {
-            Text(facility.name).font(.title)
-            HStack {
-                Circle()
-                    .fill(Color.green)
-                    .frame(width: 5, height: 5)
-                Text("Open")
-                Text(" | ")
-                Circle()
-                    .fill(Color.gray)
-                    .frame(width: 5, height: 5)
-                Text("Occupancy Not Available")
-            }.font(.subheadline)
-            
+            Text(facility.name).font(.title).foregroundColor(.primary)
+            if(adminView == false) {
+                HStack {
+                    Circle()
+                        .fill(Color.green)
+                        .frame(width: 5, height: 5)
+                    Text("Open").foregroundColor(.primary)
+                    Text(" | ").foregroundColor(.primary)
+                    Circle()
+                        .fill(Color.gray)
+                        .frame(width: 5, height: 5)
+                    Text("Occupancy Not Available").foregroundColor(.primary)
+                }.font(.subheadline)
+            }
         }
         .onAppear {
             if(facility.placeId == "Not Found" || facility.placeId == ""){

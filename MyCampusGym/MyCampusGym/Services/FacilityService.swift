@@ -65,34 +65,42 @@ class FacilityService {
 
     }
     
-    func createProfile(uid:String, workout:Workout) {
+    func createFacility(campusId:String, campusName:String, facility:Facility) {
         
-        var exercises: [[String:Any]] = [[String:Any]]()
-        
-        for exercise in workout.exercises {
-            let newDict = [
-                "name": exercise.name,
-                "sets": exercise.sets,
-                "reps": exercise.reps,
-                "weight": exercise.weight
-            ] as [String : Any]
-            exercises.append(newDict)
-        }
-        
-        db.collection("workouts").addDocument(data: [
-            "startTime": workout.startTime,
-            "endTime": workout.endTime,
-            "exercises": exercises,
-            "breakfast": workout.breakfast,
-            "lunch": workout.lunch,
-            "dinner": workout.dinner,
-            "snacks": workout.snacks,
-            "uid": uid
+        db.collection("facilities").addDocument(data: [
+            "campusId": campusId,
+            "campusName": campusName,
+            "name": facility.name,
+            "placeId": facility.placeId,
+            "postalCode": facility.postalCode
         ]) { error in
             if let error = error {
-                print("Error adding document: \(error)")
+                print("Error adding document fs78: \(error)")
             } else {
-                print("Document added with auto-generated ID!")
+                print("Document added with auto-generated ID fs80!")
+            }
+        }
+
+    }
+    
+    func updateFacility(facility:Facility) {
+        
+        let documentRef = db.collection("facilities").document(facility.id)
+        
+        let data = [
+            "campusId": facility.campusId,
+            "campusName": facility.campusName,
+            "id": facility.id,
+            "name": facility.name,
+            "placeId": facility.placeId,
+            "postalCode": facility.postalCode
+        ] as [String : Any]
+        
+        documentRef.updateData(data) { error in
+            if let error = error {
+                print("Error updating document fs101: \(error.localizedDescription)")
+            } else {
+                print("Document successfully updated fs103")
             }
         }
 
