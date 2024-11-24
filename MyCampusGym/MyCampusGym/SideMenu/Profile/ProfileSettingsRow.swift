@@ -18,11 +18,15 @@ struct ProfileSettingsRow: View {
     var body: some View {
         NavigationLink {
             if(!readOnly) {
-                ProfileSettingEdit(profile: $profile, field: $field, label: label)
+                if(label == "Campus") {
+                    ProfileCampusEdit(profile: $profile, field: $field, label: label)
+                } else {
+                    ProfileSettingEdit(profile: $profile, field: $field, label: label)
+                }
             }
         } label: {
             HStack {
-                Text(label).foregroundColor(Color.black)
+                Text(label).foregroundColor(Color.primary)
                 Spacer()
                 Text(field)
                     .font(.subheadline).foregroundColor(Color.gray)

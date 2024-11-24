@@ -30,7 +30,7 @@ struct MyBuddiesFilterView: View {
                 }
                 .padding(.top, 8)
                 .background(Color.black.opacity(0.001))
-                .foregroundStyle(selection == option ? .black : .gray)
+                .foregroundStyle(selection == option ? Color.primary : .gray)
                 .onTapGesture {
                     selection = option
                 }

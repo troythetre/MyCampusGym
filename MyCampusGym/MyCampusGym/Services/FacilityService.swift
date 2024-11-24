@@ -21,7 +21,7 @@ class FacilityService {
                 .order(by: "name")
                 .getDocuments(source: .server) { (snapshot, error) in
                     if let error = error {
-                        print("Error getting documents: \(error)")
+                        print("Error getting documents fs24: \(error)")
                         return
                     }
                     

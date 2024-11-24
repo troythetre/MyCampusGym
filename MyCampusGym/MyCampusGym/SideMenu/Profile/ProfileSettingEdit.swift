@@ -14,6 +14,7 @@ struct ProfileSettingEdit: View {
     var label:String
     var profileService:ProfileService = ProfileService()
     @Environment(\.dismiss) var dismiss
+    @FocusState private var isFocused:Bool
     
     var body: some View {
         ZStack {
@@ -31,9 +32,12 @@ struct ProfileSettingEdit: View {
             }
             VStack(alignment: .leading) {
                 Text(label).font(.title2)
-                TextField("", text: $field)
-                Divider()
+                TextField("", text: $field).focused($isFocused)
+                Divider().frame(height: 2).background(Color.primary)
                 Spacer()
+            }
+            .onAppear {
+                isFocused = true
             }
         }.padding()
     }

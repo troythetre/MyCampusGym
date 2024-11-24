@@ -45,36 +45,9 @@ struct MyJournalView: View {
     }
 }
 
-struct MyJournalView_Previews: PreviewProvider {
-    let workouts = [
-        Workout(
-            startTime: Date(),
-            endTime: Date(),
-            exercises: [
-                Exercise(name: "Push-ups", sets: 3, reps: 15, weight: "0"),
-                Exercise(name: "Squats", sets: 4, reps: 12, weight: "100")
-            ],
-            breakfast: "Oatmeal and eggs",
-            lunch: "Salad with chicken",
-            dinner: "Grilled salmon",
-            snacks: "Protein bar"
-        ),
-        Workout(
-            startTime: Date().addingTimeInterval(-86400),
-            endTime: Date().addingTimeInterval(-86000),
-            exercises: [
-                Exercise(name: "Pull-ups", sets: 4, reps: 10, weight: "0"),
-                Exercise(name: "Bench Press", sets: 3, reps: 8, weight: "120")
-            ],
-            breakfast: "Smoothie",
-            lunch: "Grilled chicken wrap",
-            dinner: "Steak and veggies",
-            snacks: "Yogurt and fruit"
-        )
-    ]
+#Preview {
     
-    static var previews: some View {
-        MyJournalView()
-            .environmentObject(AuthViewModel())
-    }
+    MyJournalView()
+        .environmentObject(AuthViewModel())
+
 }

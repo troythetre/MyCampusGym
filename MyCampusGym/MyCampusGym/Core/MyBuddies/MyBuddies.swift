@@ -14,7 +14,7 @@ struct MyBuddies: View {
     
     var body: some View {
         ZStack {
-            Color.white.ignoresSafeArea()
+            //Color.white.ignoresSafeArea()
             
             VStack(spacing: 12) {
                 header
@@ -37,14 +37,14 @@ struct MyBuddies: View {
             HStack(spacing: 0) {
                 Image(systemName: "line.horizontal.3")
                     .padding(8)
-                    .background(Color.black.opacity(0.001))
+                    .background(.opacity(0.001))
                     .onTapGesture {
                         
                     }
                 
                 Image(systemName: "arrow.uturn.left")
                     .padding(8)
-                    .background(Color.black.opacity(0.001))
+                    .background(.opacity(0.001))
                     .onTapGesture {
                         
                     }
@@ -60,7 +60,7 @@ struct MyBuddies: View {
                 
             Image(systemName: "slider.horizontal.3")
                 .padding(8)
-                .background(Color.black.opacity(0.001))
+                .background(.opacity(0.001))
                 .onTapGesture {
                     
                 }
@@ -69,7 +69,7 @@ struct MyBuddies: View {
         }
         .font(.title2)
         .fontWeight(.medium)
-        .foregroundStyle(.black)
+        .foregroundStyle(.primary)
     }
 }
 

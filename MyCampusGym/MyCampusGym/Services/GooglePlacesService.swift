@@ -7,14 +7,14 @@
 
 import Foundation
 import SwiftUI
-import GooglePlaces
+//import GooglePlaces
 
 struct GooglePlacesHelper {
     
     @State var errorMessage:String?
     
     func fetchPlaceID(for locationName: String, completion: @escaping (String?) -> Void) {
-        
+        /*
         let placesClient = GMSPlacesClient.shared()
         
         let filter = GMSAutocompleteFilter()
@@ -38,7 +38,7 @@ struct GooglePlacesHelper {
             }
             
             completion(firstPrediction.placeID)
-        }
+        }*/
     }
 
     func fetchOpeningHours(for placeID: String) {

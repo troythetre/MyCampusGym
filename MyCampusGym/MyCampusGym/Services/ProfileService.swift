@@ -100,4 +100,27 @@ class ProfileService {
         }
 
     }
+    
+    func updateCampus(profile:Profile, campusId:String) {
+            let documentRef = db.collection("profiles").document(profile.id)
+            
+            let campusService = CampusService()
+            
+            campusService.getCampus(id: campusId) { campus in
+                let data = [
+                    "campusId": campusId,
+                    "campusName": campus.name
+                ]
+                
+                documentRef.updateData(data) { error in
+                    if let error = error {
+                        print("Error updating document: \(error.localizedDescription)")
+                    } else {
+                        print("Documet successfully updated")
+                    }
+                }
+            }
+            
+            
+    }
 }

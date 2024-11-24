@@ -60,15 +60,14 @@ struct WorkoutView: View {
     }
 }
 
-struct WorkoutView_Previews: PreviewProvider {
-    static var previews: some View {
-        @State var sampleWorkouts = [Workout]()
-        @State var showingNewWorkout = true
-        @State var journalService:JournalService = JournalService()
-        return NavigationView {
-            WorkoutView(workouts: $sampleWorkouts, showingNewWorkout: $showingNewWorkout, journalService: $journalService)
-                .environmentObject(AuthViewModel())
-        }
-    }
+#Preview {
+
+    @Previewable @State var sampleWorkouts = [Workout]()
+    @Previewable @State var showingNewWorkout = true
+    @Previewable @State var journalService:JournalService = JournalService()
+
+    WorkoutView(workouts: $sampleWorkouts, showingNewWorkout: $showingNewWorkout, journalService: $journalService)
+        .environmentObject(AuthViewModel())
+
 }
 

@@ -21,7 +21,7 @@ class JournalService {
                 .order(by: "startTime", descending: true)
                 .getDocuments(source: .server) { (snapshot, error) in
                     if let error = error {
-                        print("Error getting documents: \(error)")
+                        print("Error getting documents js24: \(error)")
                         return
                     }
                     

@@ -20,7 +20,7 @@ struct ProfileViewRow: View {
             
             Text(title)
                 .font(.subheadline)
-                .foregroundStyle(.black)
+                .foregroundColor(.primary)
         }
     }
 }

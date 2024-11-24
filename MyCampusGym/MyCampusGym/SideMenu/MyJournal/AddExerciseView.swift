@@ -40,21 +40,18 @@ struct AddExerciseView: View {
 }
 
 
-struct AddExerciseView_Previews: PreviewProvider {
-    static var previews: some View {
-        let sampleWorkout = Workout(
-            startTime: Date(),
-            endTime: Date(),
-            exercises: [],
-            breakfast: "",
-            lunch: "",
-            dinner: "",
-            snacks: ""
-        )
-        
-        return NavigationView {
-            AddExerciseView(workout: .constant(sampleWorkout))
-        }
-    }
+#Preview {
+    let sampleWorkout = Workout(
+        startTime: Date(),
+        endTime: Date(),
+        exercises: [],
+        breakfast: "",
+        lunch: "",
+        dinner: "",
+        snacks: ""
+    )
+     
+    AddExerciseView(workout: .constant(sampleWorkout))
+    
 }
 

@@ -132,7 +132,7 @@ func FeedProfileView() -> some View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         Image(systemName: "bell.badge.fill")
             .font(.system(size: 33))
-            .foregroundColor(.black
+            .foregroundColor(Color.secondary
                 .opacity(0.7))
     }
 }

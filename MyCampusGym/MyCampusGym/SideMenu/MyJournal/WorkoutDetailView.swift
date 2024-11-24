@@ -38,21 +38,19 @@ struct WorkoutDetailView: View {
 }
 
 
-struct WorkoutDetailView_Previews: PreviewProvider {
-    static var previews: some View {
-        let sampleWorkout = Workout(
-            startTime: Date(),
-            endTime: Date(),
-            exercises: [
-                Exercise(name: "Push-ups", sets: 3, reps: 15, weight: "0"),
-                Exercise(name: "Squats", sets: 4, reps: 12, weight: "100")
-            ],
-            breakfast: "Oatmeal and eggs",
-            lunch: "Salad with chicken",
-            dinner: "Grilled salmon",
-            snacks: "Protein bar"
-        )
-        
-        return WorkoutDetailView(workout: sampleWorkout)
-    }
+#Preview {
+    let sampleWorkout = Workout(
+        startTime: Date(),
+        endTime: Date(),
+        exercises: [
+            Exercise(name: "Push-ups", sets: 3, reps: 15, weight: "0"),
+            Exercise(name: "Squats", sets: 4, reps: 12, weight: "100")
+        ],
+        breakfast: "Oatmeal and eggs",
+        lunch: "Salad with chicken",
+        dinner: "Grilled salmon",
+        snacks: "Protein bar"
+    )
+    
+    return WorkoutDetailView(workout: sampleWorkout)
 }

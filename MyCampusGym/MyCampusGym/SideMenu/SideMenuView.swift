@@ -33,9 +33,11 @@ struct SideMenuView: View {
                             HStack {
                                 Image(systemName: "filemenu.and.cursorarrow")
                                     .imageScale(.small)
+                                    .foregroundColor(.primary)
                                 
                                 Text("My Journal")
                                     .font(.subheadline)
+                                    .foregroundColor(.primary)
                                 
                                 Spacer()
                             }
@@ -53,9 +55,11 @@ struct SideMenuView: View {
                             HStack {
                                 Image(systemName: "figure.strengthtraining.traditional")
                                     .imageScale(.small)
+                                    .foregroundColor(.primary)
                                 
                                 Text("My Plan")
                                     .font(.subheadline)
+                                    .foregroundColor(.primary)
                                 
                                 Spacer()
                             }
@@ -73,9 +77,11 @@ struct SideMenuView: View {
                             HStack {
                                 Image(systemName: "chart.bar")
                                     .imageScale(.small)
+                                    .foregroundColor(.primary)
                                 
                                 Text("My Rewind")
                                     .font(.subheadline)
+                                    .foregroundColor(.primary)
                                 
                                 Spacer()
                             }
@@ -101,9 +107,11 @@ struct SideMenuView: View {
                             HStack {
                                 Image(systemName: "heart.fill")
                                     .imageScale(.small)
+                                    .foregroundColor(.primary)
                                 
                                 Text("My Health")
                                     .font(.subheadline)
+                                    .foregroundColor(.primary)
                                 
                                 Spacer()
                             }
@@ -121,9 +129,11 @@ struct SideMenuView: View {
                             HStack {
                                 Image(systemName: "person")
                                     .imageScale(.small)
+                                    .foregroundColor(.primary)
                                 
                                 Text("Profile & Settings")
                                     .font(.subheadline)
+                                    .foregroundColor(.primary)
                                 
                                 Spacer()
                             }
@@ -138,7 +148,7 @@ struct SideMenuView: View {
                     }
                     .padding()
                     .frame(width: 270, alignment: .leading)
-                    .background(.white)
+                    .background()
                     
                     Spacer()
                 }
