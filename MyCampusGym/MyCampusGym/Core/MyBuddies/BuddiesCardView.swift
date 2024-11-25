@@ -11,6 +11,7 @@ struct BuddiesCardView: View {
     @State private var xOffset: CGFloat = 0
     @State private var degrees: Double = 0
     @State private var currentImageIndex = 0
+    @State private var showProfileModal = false
     
     @State private var mockImages = [
         "person-workout-1",
@@ -24,6 +25,7 @@ struct BuddiesCardView: View {
                 Image(mockImages[currentImageIndex])
                     .resizable()
                     .scaledToFill()
+                    .frame(width: SizeConstants.cardWidth, height: SizeConstants.cardHeight)
                     .overlay {
                         ImageScrollingOverlay(currentImageIndex: $currentImageIndex, imageCount: mockImages.count)
                     }
@@ -33,8 +35,10 @@ struct BuddiesCardView: View {
                 SwipeActionIndicatorView(xOffset: $xOffset)
             }
             
-            BuddiesInfoView()
-                .padding(.horizontal)
+            BuddiesInfoView(showProfileModal: $showProfileModal)
+        }
+        .fullScreenCover(isPresented: $showProfileModal) {
+            BuddiesProfileView()
         }
         .frame(width: SizeConstants.cardWidth, height: SizeConstants.cardHeight)
         .clipShape(RoundedRectangle(cornerRadius: 10))

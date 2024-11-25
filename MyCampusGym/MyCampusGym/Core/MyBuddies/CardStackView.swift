@@ -9,9 +9,21 @@ import SwiftUI
 
 struct CardStackView: View {
     var body: some View {
-        ZStack {
-            ForEach(0 ..< 10) { card in
-                BuddiesCardView()
+        NavigationStack {
+            VStack(spacing: 16) {
+                ZStack {
+                    ForEach(0 ..< 10) { card in
+                        BuddiesCardView()
+                    }
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Image(.myCampusGym)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 88)
+                }
             }
         }
     }

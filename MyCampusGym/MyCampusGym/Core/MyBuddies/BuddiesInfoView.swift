@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct BuddiesInfoView: View {
+    @Binding var showProfileModal: Bool
+    
     var body: some View {
         VStack(alignment: .leading) {
             HStack {
@@ -22,7 +24,7 @@ struct BuddiesInfoView: View {
                 Spacer()
                 
                 Button {
-                    print("DEBUG: show profile here..")
+                    showProfileModal.toggle()
                 } label: {
                     Image(systemName: "arrow.up.circle")
                         .fontWeight(.bold)
@@ -43,5 +45,5 @@ struct BuddiesInfoView: View {
 }
 
 #Preview {
-    BuddiesInfoView()
+    BuddiesInfoView(showProfileModal: .constant(false))
 }
