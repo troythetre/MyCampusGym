@@ -25,8 +25,10 @@ struct BuddiesCardView: View {
                     .resizable()
                     .scaledToFill()
                     .overlay {
-                        ImageScrollingOverlay(currentImageIndex: $currentImageIndex)
+                        ImageScrollingOverlay(currentImageIndex: $currentImageIndex, imageCount: mockImages.count)
                     }
+                
+                CardImageIndicatorView(currentImageIndex: currentImageIndex, imageCount: mockImages.count)
                 
                 SwipeActionIndicatorView(xOffset: $xOffset)
             }
@@ -48,6 +50,22 @@ struct BuddiesCardView: View {
 }
 
 private extension BuddiesCardView {
+    func returnToCenter() {
+        xOffset = 0
+        degrees = 0
+    }
+    func swipeRight() {
+        xOffset = 500
+        degrees = 12
+    }
+    
+    func swipeLeft() {
+        xOffset = -500
+        degrees = -12
+    }
+}
+
+private extension BuddiesCardView {
     
     func onDragChanged(_ value: _ChangedGesture<DragGesture>.Value) {
         xOffset = value.translation.width
@@ -58,8 +76,14 @@ private extension BuddiesCardView {
         let width = value.translation.width
         
         if abs(width) < abs(SizeConstants.screenCutoff) {
-            xOffset = 0
-            degrees = 0
+            returnToCenter()
+            return 
+        }
+        
+        if width >= SizeConstants.screenCutoff {
+            swipeRight()
+        } else {
+            swipeLeft()
         }
     }
 }

@@ -32,7 +32,7 @@ struct ContentView: View {
                                     Text("My Fitness")
                                 }
                             }
-                        BuddiesCardView().tabItem {
+                        CardStackView().tabItem {
                             Image(systemName: "person.3.fill")
                             VStack {
                                 Text("My Buddies")
