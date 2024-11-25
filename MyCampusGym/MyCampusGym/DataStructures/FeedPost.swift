@@ -9,6 +9,8 @@ import Foundation
 
 struct FeedPost:Identifiable {
     
+    let fs = FirestoreService()
+    
     var authorProfileId:String
     var campusId:String
     var campusName:String
@@ -18,7 +20,7 @@ struct FeedPost:Identifiable {
     var postDate:Date?
     var postTime:String
     
-    init(authorProfileId: String = "", campusId: String = "", campusName: String = "", content: String = "", headline: String = "", id: String = "", postDate:Date? = nil, postTime: String = "") {
+    init(authorProfileId: String = "", campusId: String = "", campusName: String = "", content: String = "", headline: String = "", id: String = "", postDate:Date? = Date(), postTime: String = "") {
         self.authorProfileId = authorProfileId
         self.campusId = campusId
         self.campusName = campusName

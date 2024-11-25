@@ -52,5 +52,31 @@ class FeedPostService {
                 completion(feedPosts)
             }
     }
+    
+    func createPost(newPost:FeedPost, profile:Profile) {
+        
+        print("Test Date() print")
+        print(Date().formatted(date: .omitted, time: .standard))
+        
+        let data = [
+            "authorProfileId": profile.id,
+            "campusId": profile.campusId,
+            "campusName": profile.campusName,
+            "content": newPost.content,
+            "headline": newPost.headline,
+            "postDate": fs.dateToString(date: Date()),
+            "postTime": fs.standardTimeToString(
+                time: Date().formatted(date: .omitted, time: .standard)
+                )
+        ]
+        
+        db.collection("feedPosts").addDocument(data: data) { error in
+            if let error = error {
+                print("Error adding document fps72: \(error)")
+            } else {
+                print("Document added with auto-generated ID (fps74)!")
+            }
+        }
+    }
 
 }

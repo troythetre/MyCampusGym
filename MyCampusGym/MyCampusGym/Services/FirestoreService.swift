@@ -35,4 +35,19 @@ class FirestoreService {
         }
         return Calendar.current.date(from: DateComponents(year: 1900, month: 12, day: 31))!
     }
+    
+    func standardTimeToString(time:String) -> String {
+        
+        let formatter = DateFormatter()
+        
+        formatter.dateFormat = "hh:mm:ss a"
+        
+        guard let date = formatter.date(from: time) else { return "" }
+        
+        let hour = Calendar.current.component(.hour, from: date)
+        let minute = Calendar.current.component(.minute, from: date)
+        let second =  Calendar.current.component(.second, from: date)
+        
+        return String(hour) + ":" + String(minute) + ":" + String(second)
+    }
 }

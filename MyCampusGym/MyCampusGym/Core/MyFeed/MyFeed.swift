@@ -16,7 +16,8 @@ struct MyFeed: View {
     
     var body: some View {
         VStack {
-            FeedHeaderView()
+            FeedHeaderView(posts: $feedPosts)
+                .environmentObject(viewModel)
                 .padding()
             
             FeedPostsView()
