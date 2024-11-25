@@ -44,7 +44,9 @@ struct ContentView: View {
                                 Text("My Mentor")
                             }
                         }
-                        MyFeed().tabItem {
+                        MyFeed()
+                            .environmentObject(viewModel)
+                            .tabItem {
                             VStack {
                                 Image(systemName: "book.fill")
                                 Text("MyFeed")

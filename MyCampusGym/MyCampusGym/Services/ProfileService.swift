@@ -59,6 +59,8 @@ class ProfileService {
                 return
             }
             
+            print("Document Retrieved. Count: \(querySnapshot!.documents.count)")
+            
             // Handle the results
             if let documents = querySnapshot?.documents, let document = documents.first {
                 let data = document.data()
