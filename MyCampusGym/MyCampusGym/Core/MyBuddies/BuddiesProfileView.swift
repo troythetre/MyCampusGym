@@ -53,6 +53,49 @@ struct BuddiesProfileView: View {
                         CardImageIndicatorView(currentImageIndex: currentImageIndex, imageCount: mockImages.count)
                     }
                     
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("About me")
+                            .fontWeight(.semibold)
+                        
+                        Text("Serious bodybuilding inquries only")
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+                    .background(Color(.secondarySystemBackground))
+                    .font(.subheadline)
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    
+                }
+                
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Essentials")
+                    
+                    HStack {
+                        Image(systemName: "person")
+                        
+                        Text("Man")
+                        
+                        Spacer()
+                    }
+                    .font(.subheadline)
+                    
+                    HStack {
+                        Image(systemName: "arrow.down.forward.and.arrow.up.backward.circle")
+                        
+                        Text("Straight")
+                        
+                        Spacer()
+                    }
+                    .font(.subheadline)
+                    
+                    HStack {
+                        Image(systemName: "book")
+                        
+                        Text("Student")
+                        
+                        Spacer()
+                    }
+                    .font(.subheadline)
                 }
             }
         }
