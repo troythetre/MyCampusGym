@@ -26,6 +26,8 @@ struct MyBuddies: View {
                         Divider(), alignment: .bottom
                     )
                 
+                BuddiesCardView()
+                
                 Spacer()
             }
             .padding(8)
