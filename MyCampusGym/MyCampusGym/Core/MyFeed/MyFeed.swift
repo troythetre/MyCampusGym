@@ -36,22 +36,7 @@ struct MyFeed: View {
             }
             .padding()
             
-            
-            ScrollView {
-                VStack {
-                    ForEach(feedPosts) {post in
-                        FeedPostView(feedPost: post)
-                    }
-                }.onAppear {
-                    ps.getProfile(uid: viewModel.currentSessionUser?.id ?? "") { p in
-                        print("Print returned profile")
-                        print(p)
-                        fps.getFeedPosts(campusId: p.campusId) { fp in
-                            feedPosts = fp
-                        }
-                    }
-                }
-            }
+            FeedPostScrollView()
             
             Spacer()
         }

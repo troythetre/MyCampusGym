@@ -19,8 +19,10 @@ struct FeedPost:Identifiable {
     var id:String
     var postDate:Date?
     var postTime:String
+    var likesCount:Int
+    var parentFeedPostId:String
     
-    init(authorProfileId: String = "", campusId: String = "", campusName: String = "", content: String = "", headline: String = "", id: String = "", postDate:Date? = Date(), postTime: String = "") {
+    init(authorProfileId: String = "", campusId: String = "", campusName: String = "", content: String = "", headline: String = "", id: String = "", postDate:Date? = Date(), postTime: String = "", likesCount:Int = 0, parentFeedPostId:String = "") {
         self.authorProfileId = authorProfileId
         self.campusId = campusId
         self.campusName = campusName
@@ -29,6 +31,8 @@ struct FeedPost:Identifiable {
         self.id = id
         self.postDate = postDate
         self.postTime = postTime
+        self.likesCount = likesCount
+        self.parentFeedPostId = parentFeedPostId
     }
     
 }
