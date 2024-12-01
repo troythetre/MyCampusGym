@@ -4,7 +4,7 @@
 //
 //  Created by Brandon Holmes on 11/30/24.
 //
-
+/*
 import FirebaseStorage
 import Foundation
 import UIKit
@@ -40,3 +40,4 @@ func uploadPhoto(image: UIImage, completion: @escaping (Result<String, Error>) -
     }
 }
 
+*/
