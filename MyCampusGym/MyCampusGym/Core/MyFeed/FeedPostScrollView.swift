@@ -27,6 +27,7 @@ struct FeedPostScrollView: View {
                         FeedPostThreadView(feedPost: post, profile: profile)
                     } label: {
                         FeedPostView(feedPost: post)
+                            .padding(.leading, 10)
                     }
                 }
             }.onAppear {
@@ -77,5 +78,11 @@ struct FeedPostScrollView: View {
     
     @Previewable @State var isSheetPresentedPreview:Bool = false
     
-    FeedPostScrollView(isSheetPresented: $isSheetPresentedPreview, feedPosts: [FeedPost]())
+    let feedPosts:[FeedPost] = [
+        FeedPost(headline: "Test 1"),
+        FeedPost(headline: "Test 2")
+    ]
+    
+    FeedPostScrollView(isSheetPresented: $isSheetPresentedPreview, feedPosts: feedPosts)
+        .environmentObject(AuthViewModel())
 }

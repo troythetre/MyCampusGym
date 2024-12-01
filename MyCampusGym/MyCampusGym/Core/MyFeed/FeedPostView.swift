@@ -12,27 +12,28 @@ struct FeedPostView: View {
     var feedPost:FeedPost
     
     var body: some View {
-        
-        ZStack {
             
-            VStack {}
-            .padding(100)
-            .frame(width: 340, height: 150)
-            .background(.ultraThinMaterial)
-            .cornerRadius(22)
-            VStack {
+        HStack {
+            VStack(alignment: .leading) {
                 Text(feedPost.headline)
                     .font(.system(size: 20))
                     .fontWeight(.bold)
+                    .foregroundColor(.primary)
+                    .padding(.top, 10)
                 
                 Text((feedPost.postDate?.formatted(date: .numeric, time: .omitted))!)
                     .font(.system(size: 15))
                     .fontWeight(.bold)
+                    .foregroundColor(.primary)
+                    .padding(.bottom, 10)
+                
+                Divider()
             }
+            Spacer()
         }
     }
 }
 
 #Preview {
-    FeedPostView(feedPost: FeedPost())
+    FeedPostView(feedPost: FeedPost(headline: "Test Headline"))
 }
