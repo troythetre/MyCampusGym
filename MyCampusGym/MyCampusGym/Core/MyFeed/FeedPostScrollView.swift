@@ -14,7 +14,7 @@ struct FeedPostScrollView: View {
     var ps:ProfileService = ProfileService()
     
     @EnvironmentObject var viewModel:AuthViewModel
-    @State var isSheetPresented:Bool = false
+    @Binding var isSheetPresented:Bool
     @State var newPost:FeedPost = FeedPost()
     @State var profile:Profile = Profile()
     @State var feedPosts:[FeedPost] = [FeedPost]()
@@ -33,6 +33,7 @@ struct FeedPostScrollView: View {
                 ps.getProfile(uid: viewModel.currentSessionUser?.id ?? "") { p in
                     print("Print returned profile")
                     print(p)
+                    profile = p
                     fps.getFeedPosts(campusId: p.campusId) { fp in
                         feedPosts = fp
                     }
@@ -55,7 +56,10 @@ struct FeedPostScrollView: View {
                             newPost.postTime = fs.standardTimeToString(time: Date().formatted(date:.omitted, time:.standard))
                             newPost.postDate = Date()
                             fps.createPost(newPost:newPost, profile:profile)
-                            feedPosts.insert(newPost, at: 0)
+                            fps.getFeedPosts(campusId: profile.campusId) { fp in
+                                feedPosts = fp
+                            }
+                            //feedPosts.insert(newPost, at: 0)
                             newPost = FeedPost()
                             isSheetPresented = false
                         } label: {
@@ -70,5 +74,8 @@ struct FeedPostScrollView: View {
 }
 
 #Preview {
-    FeedPostScrollView(feedPosts: [FeedPost]())
+    
+    @Previewable @State var isSheetPresentedPreview:Bool = false
+    
+    FeedPostScrollView(isSheetPresented: $isSheetPresentedPreview, feedPosts: [FeedPost]())
 }

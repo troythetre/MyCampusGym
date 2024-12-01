@@ -48,6 +48,29 @@ class FirestoreService {
         let minute = Calendar.current.component(.minute, from: date)
         let second =  Calendar.current.component(.second, from: date)
         
-        return String(hour) + ":" + String(minute) + ":" + String(second)
+        var finalHour: String
+        var finalMin: String
+        var finalSec: String
+        
+        if (hour < 10) {
+            finalHour = "0" + String(hour)
+        }
+        else {
+            finalHour = String(hour)
+        }
+        if (minute < 10) {
+            finalMin = "0" + String(minute)
+        }
+        else {
+            finalMin = String(minute)
+        }
+        if(second < 10) {
+            finalSec = "0" + String(second)
+        }
+        else {
+            finalSec = String(second)
+        }
+        
+        return finalHour + ":" + finalMin + ":" + finalSec
     }
 }

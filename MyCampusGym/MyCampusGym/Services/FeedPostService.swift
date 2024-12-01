@@ -21,6 +21,8 @@ class FeedPostService {
         
         db.collection("feedPosts")
             .whereField("campusId", isEqualTo: campusId)
+            .whereField("parentFeedPostId", isEqualTo: "")
+            .order(by: "postDate", descending: true)
             .order(by: "postTime", descending: true)
             .getDocuments(source: .server) { (snapshot, error) in
                 if let error = error {
@@ -46,7 +48,9 @@ class FeedPostService {
                         headline: data["headline"] as! String,
                         id: feedPost.documentID,
                         postDate: self.fs.stringToDate(date: data["postDate"] as? String ?? ""),
-                        postTime: data["postTime"] as! String
+                        postTime: data["postTime"] as! String,
+                        likesCount: data["likesCount"] as? Int ?? 0,
+                        parentFeedPostId: data["parentFeedPostId"] as? String ?? ""
                     )
                 }
                 completion(feedPosts)
@@ -84,7 +88,8 @@ class FeedPostService {
     func getFeedPostComments(parentFeedPostId: String, completion: @escaping ([FeedPost]) -> Void) {
         db.collection("feedPosts")
             .whereField("parentFeedPostId", isEqualTo: parentFeedPostId)
-            .order(by: "postTime", descending: true)
+            .order(by: "postDate")
+            .order(by: "postTime")
             .getDocuments(source: .server) { (snapshot, error) in
                 if let error = error {
                     print("Error getting documents fps88: \(error)")

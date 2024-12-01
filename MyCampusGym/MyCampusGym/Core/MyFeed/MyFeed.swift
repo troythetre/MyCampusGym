@@ -10,13 +10,16 @@ import SwiftUI
 struct MyFeed: View {
 
     @State var feedPosts:[FeedPost] = [FeedPost]()
+    @State var isSheetPresented:Bool = false
+
     var ps:ProfileService = ProfileService()
     var fps:FeedPostService = FeedPostService()
+    
     @EnvironmentObject var viewModel:AuthViewModel
     
     var body: some View {
         VStack {
-            FeedHeaderView(posts: $feedPosts)
+            FeedHeaderView(isSheetPresented: $isSheetPresented, posts: $feedPosts)
                 .environmentObject(viewModel)
                 .padding()
             
@@ -36,7 +39,7 @@ struct MyFeed: View {
             }
             .padding()
             
-            FeedPostScrollView()
+            FeedPostScrollView(isSheetPresented: $isSheetPresented)
             
             Spacer()
         }
@@ -45,4 +48,5 @@ struct MyFeed: View {
 
 #Preview {
     MyFeed()
+        .environmentObject(AuthViewModel())
 }

@@ -9,10 +9,11 @@ import SwiftUI
 
 struct FeedHeaderView: View {
     
-    @State var isSheetPresented:Bool = false
+    @Binding var isSheetPresented:Bool
+    @Binding var posts:[FeedPost]
+    
     @State var newPost:FeedPost = FeedPost()
     @State var profile:Profile = Profile()
-    @Binding var posts:[FeedPost]
     
     var ps:ProfileService = ProfileService()
     var fps:FeedPostService = FeedPostService()
@@ -56,34 +57,6 @@ struct FeedHeaderView: View {
             ps.getProfile(uid: viewModel.currentSessionUser?.id ?? "") { p in
                 profile = p
             }
-        }
-        .sheet(isPresented: $isSheetPresented) {
-            NavigationView {
-                Form {
-                    Section("Headline") {
-                        TextField("Title your post", text: $newPost.headline)
-                    }
-                    
-                    Section("Content") {
-                        TextEditor(text: $newPost.content)
-                            .frame(height: 150)
-                    }
-                }
-                .toolbar {
-                    Button {
-                        newPost.postTime = fs.standardTimeToString(time: Date().formatted(date:.omitted, time:.standard))
-                        newPost.postDate = Date()
-                        fps.createPost(newPost:newPost, profile:profile)
-                        posts.insert(newPost, at: 0)
-                        newPost = FeedPost()
-                        isSheetPresented = false
-                    } label: {
-                        Text("Post")
-                    }
-                    .padding()
-                }
-            }
-        }
-        
+        }        
     }
 }
