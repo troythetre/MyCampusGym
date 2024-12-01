@@ -20,6 +20,8 @@ struct ProfileSettingsRow: View {
             if(!readOnly) {
                 if(label == "Campus") {
                     ProfileCampusEdit(profile: $profile, field: $field, label: label)
+                } else if (label == "Photo") {
+                    
                 } else {
                     ProfileSettingEdit(profile: $profile, field: $field, label: label)
                 }
@@ -28,8 +30,16 @@ struct ProfileSettingsRow: View {
             HStack {
                 Text(label).foregroundColor(Color.primary)
                 Spacer()
-                Text(field)
-                    .font(.subheadline).foregroundColor(Color.gray)
+                if(label == "Photo" && field == "") {
+                    Text("Upload")
+                        .font(.subheadline).foregroundColor(Color.gray)
+                } else if (label == "Photo" && field != "") {
+                    Text("Change")
+                        .font(.subheadline).foregroundColor(Color.gray)
+                } else {
+                    Text(field)
+                        .font(.subheadline).foregroundColor(Color.gray)
+                }
             }
         }.disabled(readOnly)
     }

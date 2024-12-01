@@ -21,6 +21,10 @@ struct ProfileSettingsView: View {
                 //ProfileSettingsRow(profile: $profile, field: $profile.birthday, label: "Birthday")
             }
             
+            Section("Profile Photo") {
+                ProfileSettingsRow(profile: $profile, field: $profile.photoUrl, label: "Photo")
+            }
+            
             Section("Organization") {
                 ProfileSettingsRow(profile: $profile, field: $profile.campusName, label: "Campus")
             }

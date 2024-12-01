@@ -24,8 +24,9 @@ struct Profile: Identifiable, Codable {
         return self.firstName + "" + " " + self.lastName
     }
     var isAdmin:Bool
+    var photoUrl:String
     
-    init(id:String = "", birthday:Date? = nil, firstName:String = "", lastName:String = "", campusName:String = "", campusId:String = "", uid:String = "", email:String = "", isAdmin:Bool = false) {
+    init(id:String = "", birthday:Date? = nil, firstName:String = "", lastName:String = "", campusName:String = "", campusId:String = "", uid:String = "", email:String = "", isAdmin:Bool = false, photoUrl:String = "") {
         self.id = id
         self.birthday = birthday
         self.campusName = campusName
@@ -35,6 +36,7 @@ struct Profile: Identifiable, Codable {
         self.lastName = lastName
         self.email = email
         self.isAdmin = isAdmin
+        self.photoUrl = photoUrl
     }
     
 }
