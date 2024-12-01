@@ -12,7 +12,7 @@ struct MyFitness: View {
     @EnvironmentObject var viewModel: AuthViewModel
     var profileService = ProfileService()
     @State var profile:Profile = Profile(campusName:"Test Campus")
-    var safeHeight:Double
+    var safeHeight:Double = 0
     
     var body: some View {
         
