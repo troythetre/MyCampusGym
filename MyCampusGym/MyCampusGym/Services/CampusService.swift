@@ -29,10 +29,16 @@ class CampusService {
                 let campuses: [Campus] = documents.compactMap { (campus) -> Campus? in
                     let data = campus.data()
                     
+                    // Convert domain string to string array
+                    let domainString = data["domains"] as? String ?? ""
+                    let domainSubstrings = domainString.split(separator: ",")
+                    let domains = domainSubstrings.map { String($0) }
+                    
+                    // Return constructed Campus struct
                     return Campus(
                         name:data["name"] as! String,
                         id:campus.documentID,
-                        domains:data["domains"] as! String
+                        domains:domains
                     )
                 }
                 completion(campuses)
@@ -54,10 +60,15 @@ class CampusService {
             
             let data = document.data()
             
+            // Convert domain string to string array
+            let domainString = data["domains"] as? String ?? ""
+            let domainSubstrings = domainString.split(separator: ",")
+            let domains = domainSubstrings.map { String($0) }
+            
             completion( Campus(
                 name:data["name"] as! String,
                 id: document.documentID,
-                domains: data["domains"] as! String
+                domains: domains
                 )
             )
         }

@@ -15,45 +15,62 @@ struct ProfileCampusEdit: View {
     @Environment(\.dismiss) var dismiss
     @State var campuses:[Campus] = [Campus]()
     @State var selected:String = ""
+    @State var selectedDomains:[String] = [String]()
+    @State var showAlert:Bool = false
     
     var body: some View {
         Form {
             Section() {
                 Button {
-                    profileService.updateCampus(profile: profile, campusId: selected)
-                    dismiss()
+                    if selectedDomains.count > 1 || selectedDomains[0] != "" {
+                        selectedDomains.forEach { d in
+                            if profile.email.contains(d) {
+                                profileService.updateCampus(profile: profile, campusId: selected)
+                                dismiss()
+                                return
+                            }
+                        }
+                    }
+                    showAlert = true
                 } label: {
                     Text("Save")
                         .frame(maxWidth: .infinity, alignment: .center)
                 }
-            }
-            Section() {
-                ForEach(campuses) { c in
-                    Button {
-                        selected = c.id
-                        print("CampusId set to \(c.name) (\(c.id))")
-                    } label: {
-                        HStack {
-                            Text(c.name)
-                                .foregroundColor(.primary)
-                            if(c.id == selected) {
-                                Spacer()
-                                Image(systemName: "checkmark")
+                .alert(isPresented: $showAlert) {
+                    Alert(
+                        title: Text("Error"),
+                        message: Text("Your email address is not valid for the selected campus."),
+                        dismissButton: .default(Text("OK"))
+                    )
+                }
+                Section() {
+                    ForEach(campuses) { c in
+                        Button {
+                            selected = c.id
+                            selectedDomains = c.domains
+                            print("CampusId set to \(c.name) (\(c.id))")
+                        } label: {
+                            HStack {
+                                Text(c.name)
+                                    .foregroundColor(.primary)
+                                if(c.id == selected) {
+                                    Spacer()
+                                    Image(systemName: "checkmark")
+                                }
                             }
                         }
                     }
                 }
+            }.onAppear {
+                campusService.getCampuses() { c in
+                    campuses = c
+                    print("Campus list has \(campuses.count)")
+                }
+                print("profile has campusId: \(profile.campusId)")
+                selected = profile.campusId
             }
-        }.onAppear {
-            campusService.getCampuses() { c in
-                campuses = c
-                print("Campus list has \(campuses.count)")
-            }
-            print("profile has campusId: \(profile.campusId)")
-            selected = profile.campusId
         }
     }
-    
 }
 #Preview {
     
