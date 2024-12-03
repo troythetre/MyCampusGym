@@ -15,8 +15,9 @@ struct ProfileCampusEdit: View {
     @Environment(\.dismiss) var dismiss
     @State var campuses:[Campus] = [Campus]()
     @State var selected:String = ""
-    @State var selectedDomains:[String] = [String]()
+    @State var selectedDomains:[String] = [String]([""])
     @State var showAlert:Bool = false
+    @State var isValid:Bool = false
     
     var body: some View {
         Form {
@@ -27,11 +28,15 @@ struct ProfileCampusEdit: View {
                             if profile.email.contains(d) {
                                 profileService.updateCampus(profile: profile, campusId: selected)
                                 dismiss()
+                                print("entered if")
+                                isValid = true
                                 return
                             }
                         }
+                        if !isValid {
+                            showAlert = true
+                        }
                     }
-                    showAlert = true
                 } label: {
                     Text("Save")
                         .frame(maxWidth: .infinity, alignment: .center)
