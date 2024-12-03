@@ -9,9 +9,9 @@ struct Campus:Identifiable {
     
     var name:String
     var id:String
-    var domains:String
+    var domains:[String]
     
-    init (name:String = "", id:String = "", domains:String = "") {
+    init (name:String = "", id:String = "", domains:[String] = [String]()) {
         self.name = name
         self.id = id
         self.domains = domains
