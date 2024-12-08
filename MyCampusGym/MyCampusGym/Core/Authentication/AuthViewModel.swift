@@ -41,7 +41,7 @@ class AuthViewModel: ObservableObject {
     }
     
     func signIn(withemail email: String, password: String, alertMessage: Binding<String>, showAlert: Binding<Bool>) async throws {
-        //print("SignIn 21") //For debugging only
+        print("SignIn 21") //For debugging only
         Auth.auth().signIn(withEmail: email.trimmingCharacters(in: .whitespaces), password: password) { [weak self] authResult, firebaseError in
             guard self != nil else { return }
             
@@ -50,18 +50,39 @@ class AuthViewModel: ObservableObject {
                 showAlert.wrappedValue = true
                 return
             }
+            
+            print("SignIn 54")
+            guard let user = authResult?.user else { return }
+            
+            if user.isEmailVerified {
+                print("User (\(user)) is verified = \(user.isEmailVerified)")
+            } else {
+                user.sendEmailVerification { error in
+                    if let error = error {
+                        print("Error sending verification email: \(error.localizedDescription)")
+                    } else {
+                        print("Verification email sent! Please check your inbox.")
+                        self!.signOut()
+                        alertMessage.wrappedValue = "Verification email sent to \(self!.currentSessionUser!.email). You must verify your email address before you can sign-in."
+                        showAlert.wrappedValue = true
+                    }
+                    
+                }
+            }
+            print("SignIn 71")
         }
-        //print("SignIn 25") //For debugging only
-        //print(Auth.auth().currentUser ?? "No User") //For debugging only
+        
     }
     
-    func createUser(withEmail email: String, password: String, fullName: String) async throws {
+    func createUser(withEmail email: String, password: String, fullName: String, alertMessage:Binding<String> = .constant(""), showAlert: Binding<Bool> = .constant(false)) async throws {
         //print("Create User 27") //For debugging only
         Auth.auth().createUser(withEmail: email.trimmingCharacters(in: .whitespaces), password: password) { authResult, error in
             if let error = error as NSError? {
                 print("Error querying document: \(error.localizedDescription)")
                 print("Error code: \(error.code)")
                 print("User info: \(error.userInfo)")
+                alertMessage.wrappedValue = (error.userInfo[AuthErrorUserInfoNameKey] as? String)!
+                showAlert.wrappedValue = true
                 return
             }
             
@@ -84,6 +105,17 @@ class AuthViewModel: ObservableObject {
             
             self.ps.createProfile(uid: self.currentSessionUser?.id ?? "", email: self.currentSessionUser?.email ?? "") { p in
                 
+            }
+            
+            user.sendEmailVerification { error in
+                if let error = error {
+                    print("Error sending verification email: \(error.localizedDescription)")
+                } else {
+                    print("Verification email sent! Please check your inbox.")
+                    alertMessage.wrappedValue = "Verification email sent to \(self.currentSessionUser!.email)."
+                    showAlert.wrappedValue = true
+                    self.signOut()
+                }
             }
         }
         

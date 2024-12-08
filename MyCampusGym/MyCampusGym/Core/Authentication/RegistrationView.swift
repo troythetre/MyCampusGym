@@ -12,6 +12,8 @@ struct RegistrationView: View {
     @State private var fullname = ""
     @State private var password = ""
     @State private var confirmPassword = ""
+    @State private var alertMessage = ""
+    @State private var showAlert = false
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var viewModel:AuthViewModel
     
@@ -52,7 +54,9 @@ struct RegistrationView: View {
                 Task {
                     try await viewModel.createUser(withEmail: email,
                                                    password: password,
-                                                   fullName: fullname)
+                                                   fullName: fullname,
+                                                   alertMessage: $alertMessage,
+                                                   showAlert: $showAlert)
                 }
             } label: {
                 HStack {
@@ -63,9 +67,17 @@ struct RegistrationView: View {
                 .foregroundColor(.white)
                 .frame(width: UIScreen.main.bounds.width - 32, height: 48)
             }
-            .background(Color(.systemBlue))
+            .background(password != confirmPassword ? Color.gray : Color(.systemBlue))
             .cornerRadius(10)
             .padding(.top, 24)
+            .alert(isPresented: $showAlert) {
+                Alert(
+                  title: Text("Error"),
+                  message: Text(alertMessage),
+                  dismissButton: .default(Text("OK"))
+                )
+            }
+            .disabled(password != confirmPassword)
             
             Spacer()
             

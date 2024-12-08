@@ -44,7 +44,10 @@ struct LogInView: View {
                 
                 Button {
                     Task {
-                        try await viewModel.signIn(withemail: email, password: password, alertMessage: $alertMessage, showAlert: $showAlert)
+                        try await viewModel.signIn(withemail: email,
+                                                   password: password,
+                                                   alertMessage: $alertMessage,
+                                                   showAlert: $showAlert)
                     }
                     
                 } label: {
@@ -65,7 +68,7 @@ struct LogInView: View {
                       message: Text(alertMessage),
                       dismissButton: .default(Text("OK"))
                     )
-              }
+                }
                 
                 Spacer()
                 
